@@ -1,6 +1,6 @@
 "use client"
 
-import ProductCard from "@/app/components/layout/productCard"
+import ProductCard from "@/app/components/layout/product-card"
 import { productsServices } from "@/services/products"
 import { useQuery } from "@tanstack/react-query"
 import "@mantine/carousel/styles.css"

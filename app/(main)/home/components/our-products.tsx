@@ -1,4 +1,4 @@
-import ProductCard from "@/app/components/layout/productCard"
+import ProductCard from "@/app/components/layout/product-card"
 import { productsServices } from "@/services/products"
 import { Button } from "@mantine/core"
 import Link from "next/link"

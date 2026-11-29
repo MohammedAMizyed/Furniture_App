@@ -1,5 +1,5 @@
 "use client"
-import ProductCard from "@/app/components/layout/productCard"
+import ProductCard from "@/app/components/layout/product-card"
 import { Product } from "@/types/product"
 
 type Props = {

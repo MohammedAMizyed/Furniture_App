@@ -1,7 +1,6 @@
 "use client"
 import useFavorite from "@/stores/useFavorite"
 import { Button, ScrollArea } from "@mantine/core"
-import Image from "next/image"
 
 export default function LandingFavorite() {
   const { products, delete: deletePro, reset } = useFavorite()

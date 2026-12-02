@@ -80,7 +80,7 @@ export default function ProductCard({ product }: Props) {
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#F0E6D8] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-square overflow-hidden bg-[#F4F5F7]">
         {/* Image link is hidden from keyboard/screen readers: the title link below is the real one */}
-        <Link href={href} tabIndex={-1} aria-hidden>
+        <Link href={href} tabIndex={-1} aria-hidden className="absolute inset-0">
           <Image
             src={product.thumbnail || product.images[0]}
             alt=""

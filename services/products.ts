@@ -14,7 +14,8 @@ export const productsServices = {
     category,
     limit = 30,
   }: {
-    category: category_keys
+    // Any DummyJSON category slug (the related products use the product's own)
+    category: category_keys | (string & {})
     limit?: number
   }) => {
     const fetchingData = await api.get<ProductsTypeResponse>(

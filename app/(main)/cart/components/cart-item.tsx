@@ -2,6 +2,7 @@
 
 import { CartItem as CartItemType } from "@/stores/useCart"
 import { ActionIcon } from "@mantine/core"
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import Link from "next/link"
 import { MdDelete } from "react-icons/md"
@@ -16,6 +17,8 @@ type Props = {
 
 // One cart row: stacked card on mobile, grid row matching the header from sm up
 export default function CartItem({ item, onQuantityChange, onRemove }: Props) {
+  const t = useTranslations("CartPage.item")
+
   return (
     <li className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[#F9F1E7] py-4 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">
       <div className="flex min-w-0 items-center gap-4">
@@ -27,13 +30,16 @@ export default function CartItem({ item, onQuantityChange, onRemove }: Props) {
           height={90}
         />
         <div className="min-w-0">
+          {/* Product data comes from the API in English */}
           <Link
             href={`/shop/${item.id}`}
-            className="line-clamp-2 font-medium hover:text-[#B88E2F]"
+            dir="auto"
+            className="line-clamp-2 font-medium hover:text-[#B88E2F] rtl:text-right"
           >
             {item.title}
           </Link>
           <p className="text-sm text-[#9F9F9F] sm:hidden">
+            <span className="sr-only">{t("price")}: </span>
             {formatPrice(item.price)}
           </p>
         </div>
@@ -43,7 +49,7 @@ export default function CartItem({ item, onQuantityChange, onRemove }: Props) {
         className="sm:order-last"
         variant="subtle"
         color="#B88E2F"
-        aria-label={`Remove ${item.title} from cart`}
+        aria-label={t("remove", { title: item.title })}
         onClick={onRemove}
       >
         <MdDelete size={22} />
@@ -60,6 +66,7 @@ export default function CartItem({ item, onQuantityChange, onRemove }: Props) {
       />
 
       <span className="text-end font-medium sm:text-start">
+        <span className="sr-only">{t("subtotal")}: </span>
         {formatPrice(item.price * item.quantity)}
       </span>
     </li>

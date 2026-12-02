@@ -40,10 +40,35 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-/* Arabic sections (LocalizedPage sets lang="ar") use Cairo instead of Poppins */
-[lang="ar"] {
+/* Arabic (<html lang="ar">) uses Cairo instead of Poppins.
+   "body" is listed too because it carries the Poppins class. */
+[lang="ar"],
+[lang="ar"] body {
   font-family: var(--font-arabic), sans-serif;
   --mantine-font-family: var(--font-arabic), sans-serif;
+}
+
+/* Glass surfaces used by the profile page */
+@utility glass-card {
+  background: linear-gradient(
+    145deg,
+    rgb(30 41 59 / 0.55),
+    rgb(15 23 42 / 0.75)
+  );
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@utility glass-panel {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(8px);
+}
+
+@utility glow-effect {
+  box-shadow:
+    0 0 0 1px rgb(34 211 238 / 0.06),
+    0 20px 60px -20px rgb(34 211 238 / 0.25);
 }
 
 /* Custom Container */
@@ -70,4 +95,10 @@ body {
   @media (width >= 1536px) {
     max-width: 1536px;
   }
+}
+
+/* Related products slider arrows in the brand color */
+.related-swiper {
+  --swiper-navigation-color: #b88e2f;
+  --swiper-navigation-size: 28px;
 }

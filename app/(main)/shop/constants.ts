@@ -1,12 +1,13 @@
 // 12 fits nicely in rows of 1, 2, 3 and 4 cards.
 export const PAGE_SIZE = 12
 
+// Labels live in the messages files (ShopPage.toolbar.sortOptions.<labelKey>).
 export const SORT_OPTIONS = [
-  { value: "relevance", label: "Best match" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
-  { value: "rating-desc", label: "Top rated" },
-  { value: "title-asc", label: "Name: A to Z" },
+  { value: "relevance", labelKey: "relevance" },
+  { value: "price-asc", labelKey: "priceAsc" },
+  { value: "price-desc", labelKey: "priceDesc" },
+  { value: "rating-desc", labelKey: "ratingDesc" },
+  { value: "title-asc", labelKey: "titleAsc" },
 ] as const
 
 export type SortValue = (typeof SORT_OPTIONS)[number]["value"]

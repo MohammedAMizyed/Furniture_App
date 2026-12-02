@@ -1,72 +1,110 @@
+import Image from "next/image"
 import Link from "next/link"
+import { NextIntlClientProvider } from "next-intl"
+import { getLocale, getTranslations } from "next-intl/server"
+import { MdOutlineLocationOn } from "react-icons/md"
+import { getDirection, type Locale } from "@/i18n/config"
+import logo from "../../../public/Meubel House_Logos-05.svg"
+import FooterNewsletter from "./footer-newsletter"
+import { headerLinks } from "./header-items"
 
-export default function Footer() {
-  const links = [
-    { id: 0, title: "Home" },
-    { id: 1, title: "Shop" },
-    { id: 2, title: "About" },
-    { id: 3, title: "Contact" },
-  ]
-  const helps = [
-    { id: 0, title: "Payment Options" },
-    { id: 1, title: "Returns" },
-    { id: 2, title: "Privacy Policies" },
-  ]
+const helps = [
+  { id: 0, key: "payment" },
+  { id: 1, key: "returns" },
+  { id: 2, key: "privacy" },
+] as const
+
+const headingClass =
+  "mb-6 text-[15px] font-medium text-[#9F9F9F] ltr:uppercase ltr:tracking-wider"
+
+export default async function Footer() {
+  const locale = (await getLocale()) as Locale
+  const t = await getTranslations("Footer")
+  // Link labels are shared with the header
+  const tLinks = await getTranslations("Header.links")
+
   return (
-    <div className="container  border-t-2 border-[#ddd] pt-5">
-      <div className="border-b-2 border-[#ddd] pb-10 flex justify-between flex-wrap items-start gap-10">
-        <div>
-          <h1 className="text-[24px] my-3 mb-7 font-bold ">Funiro.</h1>
-          <p className="max-w-[300px] text-[16px] font-normal text-[#9F9F9F]">
-            400 University Drive Suite 200 Coral Gables,{" "}
-            <span className="block">FL 33134 USA</span>
-          </p>
-        </div>
-        <div>
-          <h2 className="my-3 mb-7 text-[#9F9F9F] text-[16px] font-medium ">
-            Links
-          </h2>
-          <div className="flex justify-center items-start gap-7 flex-col">
-            {links.map((item) => {
-              return (
-                <div key={item.id} className="text-[text-[16px] font-medium]">
-                  <Link href={`/${item.title.toLocaleLowerCase()}`}>
-                    {item.title}
-                  </Link>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-        <div>
-          <h2 className="my-3 mb-7 text-[#9F9F9F] text-[16px] font-medium ">
-            Help
-          </h2>
-          <div className="flex justify-center items-start gap-7 flex-col">
-            {helps.map((item) => {
-              return (
-                <div key={item.id} className="text-[text-[16px] font-medium]">
-                  {item.title}
-                </div>
-              )
-            })}
-          </div>
-        </div>{" "}
-        <div>
-          <h2 className="my-3 mb-7 text-[#9F9F9F] text-[16px] font-medium ">
-            Newsletter
-          </h2>
-          <form>
-            <input type="text" />
-          </form>
-        </div>
-      </div>
+    // lang/dir here so the footer flips RTL/LTR on every page, like the header.
+    // The provider gives the newsletter form (client) the current locale.
+    <NextIntlClientProvider>
+      <footer
+        lang={locale}
+        dir={getDirection(locale)}
+        className="border-t border-[#E8E8E8] bg-white"
+      >
+        <div className="container py-12 sm:py-16">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr] lg:gap-12">
+            <div className="col-span-2 lg:col-span-1">
+              <Link href="/" className="mb-5 flex items-center gap-2">
+                <Image src={logo} alt="" className="h-8 w-auto" />
+                {/* dir="ltr" keeps the dot after the name in Arabic */}
+                <span className="text-[24px] font-bold" dir="ltr">
+                  Funiro.
+                </span>
+              </Link>
+              <p className="mb-5 max-w-[300px] text-[15px] text-[#616161] ltr:leading-relaxed rtl:leading-loose">
+                {t("tagline")}
+              </p>
+              <p className="flex max-w-[300px] items-start gap-2 text-[14px] text-[#9F9F9F]">
+                <MdOutlineLocationOn
+                  aria-hidden
+                  size={20}
+                  className="mt-0.5 shrink-0 text-[#B88E2F]"
+                />
+                <span>
+                  {t("address")}{" "}
+                  <span className="block">{t("addressLine2")}</span>
+                </span>
+              </p>
+            </div>
 
-      <h3 className="text-[16px] font-normal my-10">
-        2026 furino. Mady By{" "}
-        <span className="text-red-600 font-black">Mohammed A. Mizyed</span> All
-        rights reverved
-      </h3>
-    </div>
+            <nav aria-label={t("linksTitle")}>
+              <h2 className={headingClass}>{t("linksTitle")}</h2>
+              <ul className="flex flex-col gap-4">
+                {headerLinks.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      className="text-[16px] font-medium transition-colors hover:text-[#B88E2F]"
+                    >
+                      {tLinks(item.key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h2 className={headingClass}>{t("helpTitle")}</h2>
+              <ul className="flex flex-col gap-4">
+                {helps.map((item) => (
+                  <li key={item.id} className="text-[16px] font-medium">
+                    {t(`help.${item.key}`)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-span-2 lg:col-span-1">
+              <h2 className={headingClass}>{t("newsletterTitle")}</h2>
+              <p className="mb-4 text-[15px] text-[#616161]">
+                {t("newsletter.description")}
+              </p>
+              <FooterNewsletter />
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-[#E8E8E8] pt-6 text-center text-[14px] text-[#616161] sm:text-start">
+            {t.rich("copyright", {
+              name: (chunks) => (
+                <span className="font-bold text-[#B88E2F]" dir="ltr">
+                  {chunks}
+                </span>
+              ),
+            })}
+          </div>
+        </div>
+      </footer>
+    </NextIntlClientProvider>
   )
 }

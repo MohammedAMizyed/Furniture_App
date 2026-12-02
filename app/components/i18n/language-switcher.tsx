@@ -7,7 +7,12 @@ import { useRouter } from "next/navigation"
 import { useTransition } from "react"
 import { MdLanguage } from "react-icons/md"
 
-export default function LanguageSwitcher() {
+type Props = {
+  /** Smaller button for the header; shows a short AR/EN code on phones */
+  compact?: boolean
+}
+
+export default function LanguageSwitcher({ compact = false }: Props) {
   const locale = useLocale()
   const t = useTranslations("LanguageSwitcher")
   const router = useRouter()
@@ -22,6 +27,27 @@ export default function LanguageSwitcher() {
       router.refresh()
     })
   }
+
+  if (compact)
+    return (
+      <Button
+        onClick={handleClick}
+        loading={isPending}
+        aria-label={t("ariaLabel")}
+        variant="subtle"
+        color="dark"
+        radius="xl"
+        size="compact-sm"
+        px={6}
+      >
+        <span className="flex items-center gap-1">
+          <MdLanguage size={20} aria-hidden />
+          {/* Short code (AR / EN) on phones, full name from sm up */}
+          <span className="sm:hidden font-semibold">{t("short")}</span>
+          <span className="hidden sm:inline">{t("label")}</span>
+        </span>
+      </Button>
+    )
 
   return (
     <Button

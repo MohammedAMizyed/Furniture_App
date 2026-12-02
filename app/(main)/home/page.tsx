@@ -1,4 +1,3 @@
-import LocalizedPage from "@/app/components/i18n/localized-page"
 import Categories from "./components/categories"
 import FaqSection from "./components/faq-section"
 import FeaturesStrip from "./components/features-strip"
@@ -11,7 +10,7 @@ import Testimonials from "./components/testimonials"
 
 export default function HomePage() {
   return (
-    <LocalizedPage>
+    <>
       <LandingHomePage />
       <FeaturesStrip />
       <Categories />
@@ -21,6 +20,6 @@ export default function HomePage() {
       <Testimonials />
       <FaqSection />
       <Newsletter />
-    </LocalizedPage>
+    </>
   )
 }

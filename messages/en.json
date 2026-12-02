@@ -1,6 +1,12 @@
 {
+  "Metadata": {
+    "title": "Furniro – Furniture Store",
+    "description": "Shop modern furniture, home decoration and kitchen accessories.",
+    "titleTemplate": "%s | Furniro"
+  },
   "LanguageSwitcher": {
     "label": "العربية",
+    "short": "AR",
     "ariaLabel": "Switch language to Arabic"
   },
   "HomePage": {
@@ -59,7 +65,8 @@
       "description": "Refresh your space with sofas, tables and decor at our best prices of the season.",
       "codeLabel": "Use code",
       "shopNow": "Shop The Sale",
-      "imageAlt": "Living room furniture on sale"
+      "imageAlt": "Living room furniture on sale",
+      "badgeOff": "OFF"
     },
     "testimonials": {
       "label": "Testimonials",
@@ -224,5 +231,566 @@
     "discount": "{discount}% off",
     "originalPrice": "Original price",
     "lowStock": "Only {count} left"
+  },
+  "Header": {
+    "links": {
+      "home": "Home",
+      "shop": "Shop",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "account": {
+      "logout": "Log out",
+      "profile": "Profile",
+      "login": "Log In",
+      "register": "Register",
+      "openMenu": "Account menu"
+    },
+    "menu": {
+      "open": "Open menu",
+      "application": "Application",
+      "pages": "Pages"
+    },
+    "icons": {
+      "search": "Go To Search Page",
+      "favorite": "Go To Favorite Page",
+      "cart": "Go To Cart Page"
+    },
+    "logoAlt": "Furniro logo",
+    "brand": "Furniro"
+  },
+  "Footer": {
+    "address": "400 University Drive Suite 200 Coral Gables,",
+    "addressLine2": "FL 33134 USA",
+    "linksTitle": "Links",
+    "helpTitle": "Help",
+    "newsletterTitle": "Newsletter",
+    "help": {
+      "payment": "Payment Options",
+      "returns": "Returns",
+      "privacy": "Privacy Policies"
+    },
+    "copyright": "2026 furino. Made by <name>Mohammed A. Mizyed</name> All rights reserved",
+    "tagline": "Modern furniture and home decor, crafted to make every room feel like home.",
+    "newsletter": {
+      "description": "Get new arrivals and exclusive offers in your inbox.",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "invalidEmail": "Please enter a valid email address",
+      "successTitle": "You're subscribed!",
+      "successMessage": "Thanks for joining our newsletter."
+    }
+  },
+  "PageBanner": {
+    "home": "Home",
+    "titles": {
+      "shop": "Shop",
+      "about": "About",
+      "contact": "Contact",
+      "cart": "Cart",
+      "favorite": "Favorite",
+      "my-page": "My Page"
+    }
+  },
+  "Advantages": {
+    "quality": {
+      "title": "High Quality",
+      "desc": "crafted from top materials"
+    },
+    "warranty": {
+      "title": "Warranty Protection",
+      "desc": "Over 2 years"
+    },
+    "shipping": {
+      "title": "Free Shipping",
+      "desc": "Order over 150 $"
+    },
+    "support": {
+      "title": "24 / 7 Support",
+      "desc": "Dedicated support"
+    }
+  },
+  "ProductPage": {
+    "breadcrumb": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "notFound": {
+      "title": "Product not found",
+      "description": "This product doesn't exist or couldn't be loaded.",
+      "back": "Back to shop"
+    },
+    "reviewsCount": "{count, plural, =0 {No reviews yet} one {# customer review} other {# customer reviews}}",
+    "rating": "Rated {rating} out of 5",
+    "save": "Save {discount}%",
+    "originalPrice": "Original price",
+    "inStock": "In stock ({count})",
+    "lowStock": "Only {count} left",
+    "outOfStock": "Out of stock",
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "addToCart": "Add to cart",
+    "viewInCart": "View in cart",
+    "addedToCart": "Added to cart",
+    "addedMessage": "{count} × {title}",
+    "addToFavorites": "Add to favorites",
+    "removeFromFavorites": "Remove from favorites",
+    "addedToFavorites": "Added to favorites",
+    "removedFromFavorites": "Removed from favorites",
+    "perks": {
+      "shipping": "Shipping",
+      "warranty": "Warranty",
+      "returns": "Returns"
+    },
+    "meta": {
+      "sku": "SKU",
+      "category": "Category",
+      "brand": "Brand",
+      "tags": "Tags",
+      "share": "Share"
+    },
+    "shareOn": "Share on {network}",
+    "gallery": {
+      "show": "Show image {index}",
+      "main": "{title}, image {index} of {total}"
+    },
+    "tabs": {
+      "description": "Description",
+      "additional": "Additional information",
+      "reviews": "Reviews ({count})"
+    },
+    "info": {
+      "brand": "Brand",
+      "weight": "Weight",
+      "dimensions": "Dimensions",
+      "dimensionsValue": "{width} × {height} × {depth} cm",
+      "minimumOrder": "Minimum order",
+      "warranty": "Warranty",
+      "shipping": "Shipping",
+      "returns": "Return policy"
+    },
+    "noReviews": "No reviews yet.",
+    "apiNote": "Product details come from the supplier in English.",
+    "related": {
+      "title": "Related Products",
+      "subtitle": "More from the same category",
+      "error": "Couldn't load related products."
+    }
+  },
+  "CartPage": {
+    "metadata": {
+      "title": "Cart",
+      "description": "Review the items in your shopping cart and proceed to checkout."
+    },
+    "loading": "Loading your cart",
+    "itemsLabel": "Cart items",
+    "clear": "Clear cart",
+    "table": {
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal"
+    },
+    "item": {
+      "price": "Price",
+      "subtotal": "Subtotal",
+      "remove": "Remove {title} from cart"
+    },
+    "quantity": {
+      "label": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity"
+    },
+    "totals": {
+      "title": "Cart Totals",
+      "items": "Items",
+      "itemsCount": "{count, plural, =0 {No items} one {# item} other {# items}}",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Check out"
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "description": "Looks like you haven't added anything yet.",
+      "continueShopping": "Continue shopping"
+    },
+    "notifications": {
+      "removed": "Removed from cart",
+      "clearedTitle": "Cart cleared",
+      "clearedMessage": "Your cart is empty now"
+    }
+  },
+  "FavoritesPage": {
+    "metadata": {
+      "title": "Favorites",
+      "description": "Products you saved for later."
+    },
+    "loading": "Loading your favorites",
+    "listLabel": "Favorite products",
+    "card": {
+      "remove": "Remove {title} from favorites",
+      "inCart": "In your cart",
+      "addToCart": "Add to cart"
+    },
+    "summary": {
+      "title": "Favorites",
+      "saved": "Saved items",
+      "notInCart": "Not in cart yet",
+      "itemsCount": "{count, plural, =0 {None} one {# item} other {# items}}",
+      "addAll": "Add all to cart",
+      "clear": "Clear favorites"
+    },
+    "empty": {
+      "title": "No favorites yet",
+      "description": "Tap the heart on any product to save it here.",
+      "browse": "Browse products"
+    },
+    "notifications": {
+      "addedToCart": "Added to cart",
+      "movedToCart": "{count, plural, one {# item was} other {# items were}} moved to your cart",
+      "removed": "Removed from favorites",
+      "clearedTitle": "Favorites cleared",
+      "clearedMessage": "Your favorites list is empty now"
+    }
+  },
+  "ShopPage": {
+    "metadata": {
+      "title": "Shop",
+      "description": "Browse, search and sort all Furniro products."
+    },
+    "search": {
+      "label": "Search for products",
+      "placeholder": "Search for products",
+      "clear": "Clear search"
+    },
+    "toolbar": {
+      "loading": "Loading products...",
+      "results": "{total, plural, =0 {No results} one {Showing {from}–{to} of {total} result} other {Showing {from}–{to} of {total} results}}",
+      "sortLabel": "Sort products",
+      "sortOptions": {
+        "relevance": "Best match",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low",
+        "ratingDesc": "Top rated",
+        "titleAsc": "Name: A to Z"
+      }
+    },
+    "products": {
+      "errorTitle": "Something went wrong while loading products",
+      "retry": "Try again",
+      "emptyTitle": "No products found",
+      "emptyDescription": "Try a different word or clear your search.",
+      "clearSearch": "Clear search"
+    },
+    "pagination": {
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "page": "Page {page}"
+    }
+  },
+  "ContactPage": {
+    "metadata": {
+      "title": "Contact Us",
+      "description": "Get in touch with Furniro. Find our address, phone numbers and working hours, or send us a message."
+    },
+    "heading": "Get In Touch With Us",
+    "intro": "For more information about our products and services, please feel free to drop us an email. Our staff will always be there to help you out. Do not hesitate!",
+    "info": {
+      "address": {
+        "title": "Address",
+        "line": "236 5th SE Avenue, New York NY10000, United States"
+      },
+      "phone": {
+        "title": "Phone",
+        "mobile": "Mobile",
+        "hotline": "Hotline"
+      },
+      "time": {
+        "title": "Working Time",
+        "weekdays": "Monday–Friday: 9:00 - 22:00",
+        "weekend": "Saturday–Sunday: 9:00 - 21:00"
+      }
+    },
+    "form": {
+      "name": {
+        "label": "Your name",
+        "placeholder": "John Smith"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "john@example.com"
+      },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "This is optional"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Hi! I'd like to ask about..."
+      },
+      "submit": "Submit",
+      "validation": {
+        "nameMin": "Your name must be at least {min, plural, one {# character} other {# characters}}",
+        "emailInvalid": "Please enter a valid email address",
+        "subjectMax": "The subject must be at most {max, plural, one {# character} other {# characters}}",
+        "messageMin": "Your message must be at least {min, plural, one {# character} other {# characters}}",
+        "messageMax": "Your message must be at most {max, plural, one {# character} other {# characters}}"
+      },
+      "success": {
+        "title": "Message sent successfully",
+        "message": "Thank you! We will get back to you soon."
+      },
+      "error": {
+        "title": "Could not send your message",
+        "codes": {
+          "INVALID_REQUEST": "The request could not be read. Please refresh the page and try again.",
+          "VALIDATION_FAILED": "Please check the form fields and try again.",
+          "UNKNOWN": "Something went wrong, please try again later."
+        }
+      }
+    }
+  },
+  "MyPage": {
+    "metadata": {
+      "title": "My Page",
+      "description": "Your personal Furniro page."
+    },
+    "title": "My Page",
+    "comingSoon": "This page is coming soon."
+  },
+  "Auth": {
+    "shell": {
+      "home": "Home",
+      "backHome": "Back to home",
+      "tagline": "Make your home yours",
+      "taglineText": "Save your favorite pieces, track your cart and check out faster."
+    },
+    "login": {
+      "metadata": {
+        "title": "Log In",
+        "description": "Log in to your account to manage your orders, cart and wishlist."
+      },
+      "imageAlt": "Log in",
+      "title": "Log In To Your Account",
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "Enter your username",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Log In",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Create New Account",
+      "successTitle": "Logged in successfully",
+      "errorTitle": "Login failed",
+      "errorMessage": "Something went wrong, please try again later.",
+      "subtitle": "Welcome back! Enter your details to continue."
+    },
+    "register": {
+      "metadata": {
+        "title": "Create Account",
+        "description": "Create a new account to start shopping."
+      },
+      "imageAlt": "Create account",
+      "title": "Create New Account",
+      "firstNameLabel": "First Name",
+      "firstNamePlaceholder": "Enter your first name",
+      "lastNameLabel": "Last Name",
+      "lastNamePlaceholder": "Enter your last name",
+      "ageLabel": "Age",
+      "agePlaceholder": "Enter your age",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter a password",
+      "submit": "Register",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log In",
+      "successTitle": "Account created successfully",
+      "successMessage": "You can log in now.",
+      "errorTitle": "Registration failed",
+      "errorMessage": "Something went wrong, please try again later.",
+      "subtitle": "Join us to save favorites and shop faster."
+    },
+    "forgotPassword": {
+      "metadata": {
+        "title": "Forgot Password",
+        "description": "Reset the password for your account."
+      },
+      "imageAlt": "Forgot password",
+      "title": "Forgot Your Password?",
+      "description": "Enter the email linked to your account and we'll send you a link to reset your password.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your email",
+      "submit": "Send Reset Link",
+      "rememberPassword": "Remember your password?",
+      "loginLink": "Log In",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Create New Account",
+      "successMessage": "If an account exists for this email, a reset link has been sent.",
+      "sentTo": "Sent to <strong>{email}</strong>. Check your inbox and spam folder.",
+      "backToLogin": "Back To Log In",
+      "useDifferentEmail": "Use a different email",
+      "errorTitle": "Something went wrong",
+      "errorMessage": "Please try again later.",
+      "checkEmailTitle": "Check your email"
+    },
+    "validation": {
+      "usernameMin": "The username must be at least {min} characters",
+      "passwordMin": "The password must be at least {min} characters",
+      "firstNameMin": "The first name must be at least {min} characters",
+      "lastNameMin": "The last name must be at least {min} characters",
+      "ageNumber": "The age must be a number",
+      "ageMin": "You must be at least {min} years old",
+      "emailInvalid": "Please enter a valid email address"
+    }
+  },
+  "Dashboard": {
+    "metadata": {
+      "title": "Dashboard",
+      "description": "Manage Furniro products: add new products and edit existing ones."
+    },
+    "sidebar": {
+      "ariaLabel": "Dashboard navigation",
+      "title": "Dashboard",
+      "addProduct": "Add Product",
+      "editProduct": "Edit Product",
+      "overview": "Overview",
+      "backToStore": "Back to store"
+    },
+    "home": {
+      "metadata": {
+        "title": "Dashboard",
+        "description": "Furniro dashboard home."
+      },
+      "title": "Welcome back",
+      "description": "Manage your store's products from here.",
+      "quickActions": "Quick actions",
+      "open": "Open",
+      "actions": {
+        "add": {
+          "title": "Add a product",
+          "description": "Create a new product with a name, price and description."
+        },
+        "edit": {
+          "title": "Edit a product",
+          "description": "Change the title or price of an existing product."
+        },
+        "store": {
+          "title": "View the store",
+          "description": "See how your products look to customers."
+        }
+      }
+    },
+    "form": {
+      "reset": "Reset",
+      "error": "Something went wrong. Please try again."
+    },
+    "addProduct": {
+      "metadata": {
+        "title": "Add Product",
+        "description": "Add a new product to the Furniro store."
+      },
+      "title": "Add a New Product",
+      "fields": {
+        "name": {
+          "label": "Product name",
+          "placeholder": "Enter the product name"
+        },
+        "price": {
+          "label": "Price",
+          "placeholder": "Enter the price"
+        },
+        "description": {
+          "label": "Product description",
+          "placeholder": "Enter the description"
+        }
+      },
+      "errors": {
+        "nameMin": "Name must be at least {min} characters",
+        "priceInvalid": "Please enter a valid number",
+        "descriptionMin": "Description must be at least {min} characters"
+      },
+      "submit": "Save",
+      "success": "Product added successfully",
+      "subtitle": "Fill in the details below to add a new product to the store."
+    },
+    "updateProduct": {
+      "metadata": {
+        "title": "Edit Product",
+        "description": "Edit a product in the Furniro store."
+      },
+      "title": "Edit the Product",
+      "fields": {
+        "title": {
+          "label": "New title",
+          "placeholder": "Enter the new title"
+        },
+        "price": {
+          "label": "New price",
+          "placeholder": "Enter the new price"
+        }
+      },
+      "errors": {
+        "titleRequired": "Please enter the new title",
+        "priceRequired": "Please enter the new price"
+      },
+      "submit": "Edit",
+      "success": "Product updated successfully",
+      "subtitle": "Enter the new title and price for the product."
+    }
+  },
+  "ProfilePage": {
+    "metadata": {
+      "title": "My Profile",
+      "description": "Your Furniro account details."
+    },
+    "loading": "Loading...",
+    "error": "Error: {message}",
+    "empty": "There is no data",
+    "home": "Home",
+    "header": {
+      "avatarAlt": "Photo of {name}",
+      "id": "ID: {id}",
+      "badge": "System",
+      "birthDate": "{date} ({age, plural, one {# yr} other {# yrs}})",
+      "gender": "{gender, select, male {Male} female {Female} other {{gender}}}",
+      "metrics": {
+        "bloodGroup": {
+          "label": "Blood Group",
+          "universalDonor": "Universal donor type",
+          "universalRecipient": "Universal recipient type",
+          "default": "Blood type"
+        },
+        "height": {
+          "label": "Height",
+          "sub": "Anatomical height"
+        },
+        "weight": {
+          "label": "Weight",
+          "sub": "Body mass"
+        },
+        "eyeColor": {
+          "label": "Eye Color",
+          "sub": "Hair: {color} {type}"
+        }
+      }
+    },
+    "footer": {
+      "title": "Physical Traits",
+      "hairStyle": "Hair Style",
+      "hairValue": "{type}, {color}",
+      "eyeColor": "Eye Color",
+      "bloodType": "Blood Type",
+      "bmi": "BMI Index",
+      "bmiValue": "{value} ({category})",
+      "bmiCategories": {
+        "underweight": "Underweight",
+        "normal": "Normal",
+        "overweight": "Overweight",
+        "obese": "Obese"
+      },
+      "notAvailable": "N/A"
+    }
   }
 }

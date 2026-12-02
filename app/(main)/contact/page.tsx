@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
+import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
 import LandingPages from "@/app/components/layout/landing"
 import Advantages from "@/app/components/layout/advantages"
 import locationIcon from "../../../public/location.svg"
@@ -7,34 +9,57 @@ import phoneIcon from "../../../public/phone.svg"
 import timeIcon from "../../../public/timeIcon.svg"
 import ContactForm from "./components/form"
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Get in touch with Furniro. Find our address, phone numbers and working hours, or send us a message.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("ContactPage.metadata")
+
+  return {
+    title: t("title"),
+    description: t("description"),
+  }
 }
 
-const locations = [
-  {
-    id: 0,
-    icon: locationIcon,
-    title: "Address",
-    lines: ["236 5th SE Avenue, New York NY10000, United States"],
-  },
-  {
-    id: 1,
-    icon: phoneIcon,
-    title: "Phone",
-    lines: ["Mobile: +(84) 546-6789", "Hotline: +(84) 456-6789"],
-  },
-  {
-    id: 2,
-    icon: timeIcon,
-    title: "Working Time",
-    lines: ["Monday-Friday: 9:00 - 22:00", "Saturday-Sunday: 9:00 - 21:00"],
-  },
-]
+type InfoLine = {
+  label?: string
+  value: string
+  // Phone numbers stay left-to-right in Arabic too.
+  ltr?: boolean
+}
 
 export default function ContactPage() {
+  const t = useTranslations("ContactPage")
+
+  const locations: {
+    id: string
+    icon: StaticImageData
+    title: string
+    lines: InfoLine[]
+  }[] = [
+    {
+      id: "address",
+      icon: locationIcon,
+      title: t("info.address.title"),
+      lines: [{ value: t("info.address.line") }],
+    },
+    {
+      id: "phone",
+      icon: phoneIcon,
+      title: t("info.phone.title"),
+      lines: [
+        { label: t("info.phone.mobile"), value: "+(84) 546-6789", ltr: true },
+        { label: t("info.phone.hotline"), value: "+(84) 456-6789", ltr: true },
+      ],
+    },
+    {
+      id: "time",
+      icon: timeIcon,
+      title: t("info.time.title"),
+      lines: [
+        { value: t("info.time.weekdays") },
+        { value: t("info.time.weekend") },
+      ],
+    },
+  ]
+
   return (
     <>
       <LandingPages />
@@ -42,12 +67,10 @@ export default function ContactPage() {
       <section className="container my-12 sm:my-20">
         <div className="text-center mx-auto max-w-[700px] mb-10 sm:mb-16">
           <h1 className="text-[28px] sm:text-[36px] font-semibold">
-            Get In Touch With Us
+            {t("heading")}
           </h1>
-          <p className="text-[14px] sm:text-[16px] font-normal text-[#9F9F9F] mt-2">
-            For More Information About Our Product & Services. Please Feel Free
-            To Drop Us An Email. Our Staff Always Be There To Help You Out. Do
-            Not Hesitate!
+          <p className="text-[14px] sm:text-[16px] font-normal text-[#9F9F9F] mt-2 rtl:leading-loose">
+            {t("intro")}
           </p>
         </div>
 
@@ -61,13 +84,20 @@ export default function ContactPage() {
                   alt=""
                   className="w-6 h-6 mt-1 shrink-0"
                 />
-                <div>
+                <div className="text-start">
                   <h2 className="text-[20px] sm:text-[24px] font-medium">
                     {item.title}
                   </h2>
                   {item.lines.map((line) => (
-                    <p key={line} className="text-[15px] sm:text-[16px]">
-                      {line}
+                    <p key={line.value} className="text-[15px] sm:text-[16px]">
+                      {line.label && <>{line.label}: </>}
+                      {line.ltr ? (
+                        <span dir="ltr" className="inline-block">
+                          {line.value}
+                        </span>
+                      ) : (
+                        line.value
+                      )}
                     </p>
                   ))}
                 </div>

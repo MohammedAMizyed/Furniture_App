@@ -1,6 +1,12 @@
 {
+  "Metadata": {
+    "title": "فرنيرو – متجر الأثاث",
+    "description": "تسوّق الأثاث العصري وديكور المنزل وإكسسوارات المطبخ.",
+    "titleTemplate": "%s | فرنيرو"
+  },
   "LanguageSwitcher": {
     "label": "English",
+    "short": "EN",
     "ariaLabel": "تغيير اللغة إلى الإنجليزية"
   },
   "HomePage": {
@@ -59,7 +65,8 @@
       "description": "جدّد مساحتك بالكنب والطاولات والديكور بأفضل أسعار الموسم.",
       "codeLabel": "استخدم الكود",
       "shopNow": "تسوّق العروض",
-      "imageAlt": "أثاث غرفة معيشة بخصم"
+      "imageAlt": "أثاث غرفة معيشة بخصم",
+      "badgeOff": "خصم"
     },
     "testimonials": {
       "label": "آراء العملاء",
@@ -224,5 +231,566 @@
     "discount": "خصم {discount}%",
     "originalPrice": "السعر الأصلي",
     "lowStock": "بقي {count} فقط"
+  },
+  "Header": {
+    "links": {
+      "home": "الرئيسية",
+      "shop": "المتجر",
+      "about": "من نحن",
+      "contact": "تواصل معنا"
+    },
+    "account": {
+      "logout": "تسجيل الخروج",
+      "profile": "الملف الشخصي",
+      "login": "تسجيل الدخول",
+      "register": "إنشاء حساب",
+      "openMenu": "قائمة الحساب"
+    },
+    "menu": {
+      "open": "فتح القائمة",
+      "application": "التطبيق",
+      "pages": "الصفحات"
+    },
+    "icons": {
+      "search": "اذهب لصفحة البحث",
+      "favorite": "اذهب لصفحة المفضلة",
+      "cart": "اذهب لصفحة السلة"
+    },
+    "logoAlt": "شعار Furniro",
+    "brand": "Furniro"
+  },
+  "Footer": {
+    "address": "400 يونيفرسيتي درايف، جناح 200، كورال جيبلز،",
+    "addressLine2": "فلوريدا 33134، الولايات المتحدة",
+    "linksTitle": "روابط",
+    "helpTitle": "المساعدة",
+    "newsletterTitle": "النشرة البريدية",
+    "help": {
+      "payment": "خيارات الدفع",
+      "returns": "الإرجاع",
+      "privacy": "سياسة الخصوصية"
+    },
+    "copyright": "2026 فورنيرو. صُنع بواسطة <name>Mohammed A. Mizyed</name> جميع الحقوق محفوظة",
+    "tagline": "أثاث عصري وديكور منزلي، مصمم ليجعل كل غرفة تشعرك بأنك في بيتك.",
+    "newsletter": {
+      "description": "تصلك أحدث المنتجات والعروض الحصرية على بريدك.",
+      "placeholder": "أدخل بريدك الإلكتروني",
+      "subscribe": "اشترك",
+      "invalidEmail": "الرجاء إدخال بريد إلكتروني صحيح",
+      "successTitle": "تم الاشتراك!",
+      "successMessage": "شكراً لانضمامك إلى نشرتنا البريدية."
+    }
+  },
+  "PageBanner": {
+    "home": "الرئيسية",
+    "titles": {
+      "shop": "المتجر",
+      "about": "من نحن",
+      "contact": "تواصل معنا",
+      "cart": "السلة",
+      "favorite": "المفضلة",
+      "my-page": "صفحتي"
+    }
+  },
+  "Advantages": {
+    "quality": {
+      "title": "جودة عالية",
+      "desc": "مصنوع من أفضل الخامات"
+    },
+    "warranty": {
+      "title": "ضمان شامل",
+      "desc": "لأكثر من سنتين"
+    },
+    "shipping": {
+      "title": "شحن مجاني",
+      "desc": "للطلبات فوق 150 $"
+    },
+    "support": {
+      "title": "دعم 24 / 7",
+      "desc": "دعم مخصص لك"
+    }
+  },
+  "ProductPage": {
+    "breadcrumb": {
+      "home": "الرئيسية",
+      "shop": "المتجر"
+    },
+    "notFound": {
+      "title": "المنتج غير موجود",
+      "description": "هذا المنتج غير موجود أو تعذّر تحميله.",
+      "back": "العودة إلى المتجر"
+    },
+    "reviewsCount": "{count, plural, =0 {لا توجد تقييمات بعد} one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}",
+    "rating": "التقييم {rating} من 5",
+    "save": "وفّر {discount}%",
+    "originalPrice": "السعر الأصلي",
+    "inStock": "متوفر ({count})",
+    "lowStock": "بقي {count} فقط",
+    "outOfStock": "نفدت الكمية",
+    "quantity": "الكمية",
+    "increase": "زيادة الكمية",
+    "decrease": "إنقاص الكمية",
+    "addToCart": "أضف إلى السلة",
+    "viewInCart": "عرض في السلة",
+    "addedToCart": "تمت الإضافة إلى السلة",
+    "addedMessage": "{count} × {title}",
+    "addToFavorites": "أضف إلى المفضلة",
+    "removeFromFavorites": "أزل من المفضلة",
+    "addedToFavorites": "تمت الإضافة إلى المفضلة",
+    "removedFromFavorites": "تمت الإزالة من المفضلة",
+    "perks": {
+      "shipping": "الشحن",
+      "warranty": "الضمان",
+      "returns": "الإرجاع"
+    },
+    "meta": {
+      "sku": "رمز المنتج",
+      "category": "الفئة",
+      "brand": "العلامة التجارية",
+      "tags": "الوسوم",
+      "share": "مشاركة"
+    },
+    "shareOn": "مشاركة على {network}",
+    "gallery": {
+      "show": "عرض الصورة {index}",
+      "main": "{title}، الصورة {index} من {total}"
+    },
+    "tabs": {
+      "description": "الوصف",
+      "additional": "معلومات إضافية",
+      "reviews": "التقييمات ({count})"
+    },
+    "info": {
+      "brand": "العلامة التجارية",
+      "weight": "الوزن",
+      "dimensions": "الأبعاد",
+      "dimensionsValue": "{width} × {height} × {depth} سم",
+      "minimumOrder": "أقل كمية للطلب",
+      "warranty": "الضمان",
+      "shipping": "الشحن",
+      "returns": "سياسة الإرجاع"
+    },
+    "noReviews": "لا توجد تقييمات بعد.",
+    "apiNote": "تفاصيل المنتج واردة من المورّد باللغة الإنجليزية.",
+    "related": {
+      "title": "منتجات ذات صلة",
+      "subtitle": "المزيد من نفس الفئة",
+      "error": "تعذّر تحميل المنتجات ذات الصلة."
+    }
+  },
+  "CartPage": {
+    "metadata": {
+      "title": "سلة التسوق",
+      "description": "راجع المنتجات في سلة التسوق وتابع إلى إتمام الطلب."
+    },
+    "loading": "جارٍ تحميل سلة التسوق",
+    "itemsLabel": "منتجات السلة",
+    "clear": "إفراغ السلة",
+    "table": {
+      "product": "المنتج",
+      "price": "السعر",
+      "quantity": "الكمية",
+      "subtotal": "المجموع الفرعي"
+    },
+    "item": {
+      "price": "السعر",
+      "subtotal": "المجموع الفرعي",
+      "remove": "إزالة {title} من السلة"
+    },
+    "quantity": {
+      "label": "الكمية",
+      "decrease": "إنقاص الكمية",
+      "increase": "زيادة الكمية"
+    },
+    "totals": {
+      "title": "إجمالي السلة",
+      "items": "عدد المنتجات",
+      "itemsCount": "{count, plural, =0 {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+      "subtotal": "المجموع الفرعي",
+      "total": "الإجمالي",
+      "checkout": "إتمام الطلب"
+    },
+    "empty": {
+      "title": "سلة التسوق فارغة",
+      "description": "يبدو أنك لم تُضف أي منتج بعد.",
+      "continueShopping": "متابعة التسوق"
+    },
+    "notifications": {
+      "removed": "تمت الإزالة من السلة",
+      "clearedTitle": "تم إفراغ السلة",
+      "clearedMessage": "سلة التسوق فارغة الآن"
+    }
+  },
+  "FavoritesPage": {
+    "metadata": {
+      "title": "المفضلة",
+      "description": "المنتجات التي حفظتها لوقت لاحق."
+    },
+    "loading": "جارٍ تحميل المفضلة",
+    "listLabel": "المنتجات المفضلة",
+    "card": {
+      "remove": "إزالة {title} من المفضلة",
+      "inCart": "في سلتك",
+      "addToCart": "أضف إلى السلة"
+    },
+    "summary": {
+      "title": "المفضلة",
+      "saved": "المنتجات المحفوظة",
+      "notInCart": "لم تُضف إلى السلة بعد",
+      "itemsCount": "{count, plural, =0 {لا شيء} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+      "addAll": "أضف الكل إلى السلة",
+      "clear": "مسح المفضلة"
+    },
+    "empty": {
+      "title": "لا توجد منتجات مفضلة بعد",
+      "description": "اضغط على رمز القلب في أي منتج لحفظه هنا.",
+      "browse": "تصفّح المنتجات"
+    },
+    "notifications": {
+      "addedToCart": "تمت الإضافة إلى السلة",
+      "movedToCart": "{count, plural, one {تم نقل منتج واحد} two {تم نقل منتجين} few {تم نقل # منتجات} many {تم نقل # منتجًا} other {تم نقل # منتج}} إلى سلتك",
+      "removed": "تمت الإزالة من المفضلة",
+      "clearedTitle": "تم مسح المفضلة",
+      "clearedMessage": "قائمة المفضلة فارغة الآن"
+    }
+  },
+  "ShopPage": {
+    "metadata": {
+      "title": "المتجر",
+      "description": "تصفّح جميع منتجات Furniro وابحث فيها ورتّبها."
+    },
+    "search": {
+      "label": "ابحث عن المنتجات",
+      "placeholder": "ابحث عن المنتجات",
+      "clear": "مسح البحث"
+    },
+    "toolbar": {
+      "loading": "جارٍ تحميل المنتجات...",
+      "results": "{total, plural, =0 {لا توجد نتائج} zero {لا توجد نتائج} one {عرض نتيجة واحدة} two {عرض نتيجتين} few {عرض {from}–{to} من أصل {total} نتائج} many {عرض {from}–{to} من أصل {total} نتيجة} other {عرض {from}–{to} من أصل {total} نتيجة}}",
+      "sortLabel": "ترتيب المنتجات",
+      "sortOptions": {
+        "relevance": "الأكثر تطابقًا",
+        "priceAsc": "السعر: من الأقل إلى الأعلى",
+        "priceDesc": "السعر: من الأعلى إلى الأقل",
+        "ratingDesc": "الأعلى تقييمًا",
+        "titleAsc": "الاسم: من A إلى Z"
+      }
+    },
+    "products": {
+      "errorTitle": "حدث خطأ أثناء تحميل المنتجات",
+      "retry": "حاول مرة أخرى",
+      "emptyTitle": "لم يتم العثور على منتجات",
+      "emptyDescription": "جرّب كلمة أخرى أو امسح البحث.",
+      "clearSearch": "مسح البحث"
+    },
+    "pagination": {
+      "first": "الصفحة الأولى",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "last": "الصفحة الأخيرة",
+      "page": "الصفحة {page}"
+    }
+  },
+  "ContactPage": {
+    "metadata": {
+      "title": "اتصل بنا",
+      "description": "تواصل مع Furniro. اطّلع على عنواننا وأرقام هواتفنا وساعات العمل، أو أرسل إلينا رسالة."
+    },
+    "heading": "تواصل معنا",
+    "intro": "لمزيد من المعلومات حول منتجاتنا وخدماتنا، لا تتردد في مراسلتنا عبر البريد الإلكتروني. فريقنا موجود دائمًا لمساعدتك. لا تتردد!",
+    "info": {
+      "address": {
+        "title": "العنوان",
+        "line": "236 الجادة الخامسة الجنوبية الشرقية، نيويورك NY10000، الولايات المتحدة"
+      },
+      "phone": {
+        "title": "الهاتف",
+        "mobile": "الجوال",
+        "hotline": "الخط الساخن"
+      },
+      "time": {
+        "title": "ساعات العمل",
+        "weekdays": "من الاثنين إلى الجمعة: 9:00 - 22:00",
+        "weekend": "السبت والأحد: 9:00 - 21:00"
+      }
+    },
+    "form": {
+      "name": {
+        "label": "اسمك",
+        "placeholder": "محمد أحمد"
+      },
+      "email": {
+        "label": "البريد الإلكتروني",
+        "placeholder": "name@example.com"
+      },
+      "subject": {
+        "label": "الموضوع",
+        "placeholder": "هذا الحقل اختياري"
+      },
+      "message": {
+        "label": "الرسالة",
+        "placeholder": "مرحبًا! أود الاستفسار عن..."
+      },
+      "submit": "إرسال",
+      "validation": {
+        "nameMin": "يجب أن يتكون اسمك من {min, plural, zero {# حرف} one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأقل",
+        "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+        "subjectMax": "يجب ألا يتجاوز الموضوع {max, plural, zero {# حرف} one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}",
+        "messageMin": "يجب أن تتكون رسالتك من {min, plural, zero {# حرف} one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأقل",
+        "messageMax": "يجب ألا تتجاوز رسالتك {max, plural, zero {# حرف} one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}"
+      },
+      "success": {
+        "title": "تم إرسال رسالتك بنجاح",
+        "message": "شكرًا لك! سنتواصل معك قريبًا."
+      },
+      "error": {
+        "title": "تعذّر إرسال رسالتك",
+        "codes": {
+          "INVALID_REQUEST": "تعذّرت قراءة الطلب. يرجى تحديث الصفحة والمحاولة مرة أخرى.",
+          "VALIDATION_FAILED": "يرجى التحقق من حقول النموذج والمحاولة مرة أخرى.",
+          "UNKNOWN": "حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا."
+        }
+      }
+    }
+  },
+  "MyPage": {
+    "metadata": {
+      "title": "صفحتي",
+      "description": "صفحتك الشخصية في Furniro."
+    },
+    "title": "صفحتي",
+    "comingSoon": "هذه الصفحة قيد الإنشاء وستتوفر قريبًا."
+  },
+  "Auth": {
+    "shell": {
+      "home": "الرئيسية",
+      "backHome": "العودة للرئيسية",
+      "tagline": "اجعل بيتك يشبهك",
+      "taglineText": "احفظ قطعك المفضلة، وتابع سلتك، وأكمل طلبك بسرعة أكبر."
+    },
+    "login": {
+      "metadata": {
+        "title": "تسجيل الدخول",
+        "description": "سجّل الدخول إلى حسابك لإدارة طلباتك وسلة التسوق وقائمة المفضلة."
+      },
+      "imageAlt": "تسجيل الدخول",
+      "title": "سجّل الدخول إلى حسابك",
+      "usernameLabel": "اسم المستخدم",
+      "usernamePlaceholder": "أدخل اسم المستخدم",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "noAccount": "ليس لديك حساب؟",
+      "registerLink": "أنشئ حسابًا جديدًا",
+      "successTitle": "تم تسجيل الدخول بنجاح",
+      "errorTitle": "تعذّر تسجيل الدخول",
+      "errorMessage": "حدث خطأ ما، يُرجى المحاولة مرة أخرى لاحقًا.",
+      "subtitle": "مرحبًا بعودتك! أدخل بياناتك للمتابعة."
+    },
+    "register": {
+      "metadata": {
+        "title": "إنشاء حساب",
+        "description": "أنشئ حسابًا جديدًا لتبدأ التسوق."
+      },
+      "imageAlt": "إنشاء حساب",
+      "title": "إنشاء حساب جديد",
+      "firstNameLabel": "الاسم الأول",
+      "firstNamePlaceholder": "أدخل اسمك الأول",
+      "lastNameLabel": "اسم العائلة",
+      "lastNamePlaceholder": "أدخل اسم العائلة",
+      "ageLabel": "العمر",
+      "agePlaceholder": "أدخل عمرك",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة مرور",
+      "submit": "إنشاء الحساب",
+      "haveAccount": "لديك حساب بالفعل؟",
+      "loginLink": "سجّل الدخول",
+      "successTitle": "تم إنشاء الحساب بنجاح",
+      "successMessage": "يمكنك تسجيل الدخول الآن.",
+      "errorTitle": "تعذّر إنشاء الحساب",
+      "errorMessage": "حدث خطأ ما، يُرجى المحاولة مرة أخرى لاحقًا.",
+      "subtitle": "انضم إلينا لحفظ مفضلاتك والتسوق بسرعة أكبر."
+    },
+    "forgotPassword": {
+      "metadata": {
+        "title": "نسيت كلمة المرور",
+        "description": "أعد تعيين كلمة المرور الخاصة بحسابك."
+      },
+      "imageAlt": "نسيت كلمة المرور",
+      "title": "هل نسيت كلمة المرور؟",
+      "description": "أدخل البريد الإلكتروني المرتبط بحسابك وسنرسل إليك رابطًا لإعادة تعيين كلمة المرور.",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "أدخل بريدك الإلكتروني",
+      "submit": "إرسال رابط إعادة التعيين",
+      "rememberPassword": "تذكرت كلمة المرور؟",
+      "loginLink": "سجّل الدخول",
+      "noAccount": "ليس لديك حساب؟",
+      "registerLink": "أنشئ حسابًا جديدًا",
+      "successMessage": "إذا كان هناك حساب مرتبط بهذا البريد الإلكتروني، فقد أرسلنا إليه رابط إعادة التعيين.",
+      "sentTo": "أُرسل إلى <strong>{email}</strong>. تحقّق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.",
+      "backToLogin": "العودة إلى تسجيل الدخول",
+      "useDifferentEmail": "استخدام بريد إلكتروني آخر",
+      "errorTitle": "حدث خطأ ما",
+      "errorMessage": "يُرجى المحاولة مرة أخرى لاحقًا.",
+      "checkEmailTitle": "تحقق من بريدك الإلكتروني"
+    },
+    "validation": {
+      "usernameMin": "يجب أن يتكوّن اسم المستخدم من {min} أحرف على الأقل",
+      "passwordMin": "يجب أن تتكوّن كلمة المرور من {min} أحرف على الأقل",
+      "firstNameMin": "يجب أن يتكوّن الاسم الأول من {min} أحرف على الأقل",
+      "lastNameMin": "يجب أن يتكوّن اسم العائلة من {min} أحرف على الأقل",
+      "ageNumber": "يجب أن يكون العمر رقمًا",
+      "ageMin": "يجب ألا يقل عمرك عن {min} عامًا",
+      "emailInvalid": "يُرجى إدخال بريد إلكتروني صحيح"
+    }
+  },
+  "Dashboard": {
+    "metadata": {
+      "title": "لوحة التحكم",
+      "description": "إدارة منتجات فرنيرو: إضافة منتجات جديدة وتعديل المنتجات الحالية."
+    },
+    "sidebar": {
+      "ariaLabel": "التنقل في لوحة التحكم",
+      "title": "لوحة التحكم",
+      "addProduct": "إضافة منتج",
+      "editProduct": "تعديل منتج",
+      "overview": "نظرة عامة",
+      "backToStore": "العودة إلى المتجر"
+    },
+    "home": {
+      "metadata": {
+        "title": "لوحة التحكم",
+        "description": "الصفحة الرئيسية للوحة تحكم فرنيرو."
+      },
+      "title": "مرحبًا بعودتك",
+      "description": "أدِر منتجات متجرك من هنا.",
+      "quickActions": "إجراءات سريعة",
+      "open": "فتح",
+      "actions": {
+        "add": {
+          "title": "إضافة منتج",
+          "description": "أنشئ منتجًا جديدًا بالاسم والسعر والوصف."
+        },
+        "edit": {
+          "title": "تعديل منتج",
+          "description": "غيّر عنوان أو سعر منتج موجود."
+        },
+        "store": {
+          "title": "عرض المتجر",
+          "description": "شاهد كيف تظهر منتجاتك للعملاء."
+        }
+      }
+    },
+    "form": {
+      "reset": "إعادة تعيين",
+      "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    },
+    "addProduct": {
+      "metadata": {
+        "title": "إضافة منتج",
+        "description": "أضف منتجًا جديدًا إلى متجر فرنيرو."
+      },
+      "title": "إضافة منتج جديد",
+      "fields": {
+        "name": {
+          "label": "اسم المنتج",
+          "placeholder": "أدخل اسم المنتج"
+        },
+        "price": {
+          "label": "السعر",
+          "placeholder": "أدخل السعر"
+        },
+        "description": {
+          "label": "وصف المنتج",
+          "placeholder": "أدخل الوصف"
+        }
+      },
+      "errors": {
+        "nameMin": "يجب ألا يقل الاسم عن {min, plural, one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}",
+        "priceInvalid": "يرجى إدخال رقم صحيح",
+        "descriptionMin": "يجب ألا يقل الوصف عن {min, plural, one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}"
+      },
+      "submit": "حفظ",
+      "success": "تمت إضافة المنتج بنجاح",
+      "subtitle": "املأ التفاصيل أدناه لإضافة منتج جديد إلى المتجر."
+    },
+    "updateProduct": {
+      "metadata": {
+        "title": "تعديل منتج",
+        "description": "عدّل منتجًا في متجر فرنيرو."
+      },
+      "title": "تعديل المنتج",
+      "fields": {
+        "title": {
+          "label": "العنوان الجديد",
+          "placeholder": "أدخل العنوان الجديد"
+        },
+        "price": {
+          "label": "السعر الجديد",
+          "placeholder": "أدخل السعر الجديد"
+        }
+      },
+      "errors": {
+        "titleRequired": "يرجى إدخال العنوان الجديد",
+        "priceRequired": "يرجى إدخال السعر الجديد"
+      },
+      "submit": "تعديل",
+      "success": "تم تحديث المنتج بنجاح",
+      "subtitle": "أدخل العنوان والسعر الجديدين للمنتج."
+    }
+  },
+  "ProfilePage": {
+    "metadata": {
+      "title": "ملفي الشخصي",
+      "description": "تفاصيل حسابك في فرنيرو."
+    },
+    "loading": "جارٍ التحميل...",
+    "error": "حدث خطأ: {message}",
+    "empty": "لا توجد بيانات",
+    "home": "الرئيسية",
+    "header": {
+      "avatarAlt": "صورة {name}",
+      "id": "المعرّف: {id}",
+      "badge": "النظام",
+      "birthDate": "{date} ({age, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}})",
+      "gender": "{gender, select, male {ذكر} female {أنثى} other {{gender}}}",
+      "metrics": {
+        "bloodGroup": {
+          "label": "فصيلة الدم",
+          "universalDonor": "مانح عام",
+          "universalRecipient": "مستقبل عام",
+          "default": "فصيلة الدم"
+        },
+        "height": {
+          "label": "الطول",
+          "sub": "الطول التشريحي"
+        },
+        "weight": {
+          "label": "الوزن",
+          "sub": "كتلة الجسم"
+        },
+        "eyeColor": {
+          "label": "لون العينين",
+          "sub": "الشعر: {color} {type}"
+        }
+      }
+    },
+    "footer": {
+      "title": "الصفات الجسدية",
+      "hairStyle": "نوع الشعر",
+      "hairValue": "{type}، {color}",
+      "eyeColor": "لون العينين",
+      "bloodType": "فصيلة الدم",
+      "bmi": "مؤشر كتلة الجسم",
+      "bmiValue": "{value} ({category})",
+      "bmiCategories": {
+        "underweight": "نقص في الوزن",
+        "normal": "طبيعي",
+        "overweight": "زيادة في الوزن",
+        "obese": "سمنة"
+      },
+      "notAvailable": "غير متوفر"
+    }
   }
 }

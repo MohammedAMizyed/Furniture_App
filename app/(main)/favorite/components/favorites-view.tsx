@@ -5,12 +5,14 @@ import useCartStore from "@/stores/useCart"
 import useFavorite from "@/stores/useFavorite"
 import { Product } from "@/types/product"
 import { notifications } from "@mantine/notifications"
+import { useTranslations } from "next-intl"
 import EmptyFavorites from "./empty-favorites"
 import FavoriteCard from "./favorite-card"
 import FavoritesSkeleton from "./favorites-skeleton"
 import FavoriteSummary from "./favorite-summary"
 
 export default function FavoritesView() {
+  const t = useTranslations("FavoritesPage")
   const favoritesHydrated = usePersistHydrated(useFavorite)
   const cartHydrated = usePersistHydrated(useCartStore)
 
@@ -29,7 +31,7 @@ export default function FavoritesView() {
   const handleAddToCart = (product: Product) => {
     addToCart(product)
     notifications.show({
-      title: "Added to cart",
+      title: t("notifications.addedToCart"),
       message: product.title,
       position: "top-center",
     })
@@ -38,8 +40,8 @@ export default function FavoritesView() {
   const handleAddAllToCart = () => {
     notInCart.forEach((product) => addToCart(product))
     notifications.show({
-      title: "Added to cart",
-      message: `${notInCart.length} item(s) moved to your cart`,
+      title: t("notifications.addedToCart"),
+      message: t("notifications.movedToCart", { count: notInCart.length }),
       position: "top-center",
     })
   }
@@ -47,7 +49,7 @@ export default function FavoritesView() {
   const handleRemove = (product: Product) => {
     removeFavorite(product.id)
     notifications.show({
-      title: "Removed from favorites",
+      title: t("notifications.removed"),
       message: product.title,
       position: "top-center",
     })
@@ -56,8 +58,8 @@ export default function FavoritesView() {
   const handleClear = () => {
     clearFavorites()
     notifications.show({
-      title: "Favorites cleared",
-      message: "Your favorites list is empty now",
+      title: t("notifications.clearedTitle"),
+      message: t("notifications.clearedMessage"),
       position: "top-center",
     })
   }
@@ -65,7 +67,7 @@ export default function FavoritesView() {
   return (
     <div className="my-15 grid gap-10 lg:grid-cols-[1fr_320px]">
       <ul
-        aria-label="Favorite products"
+        aria-label={t("listLabel")}
         className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
       >
         {favorites.map((product) => (

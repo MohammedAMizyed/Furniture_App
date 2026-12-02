@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import { CloseButton, TextInput } from "@mantine/core"
+import { useTranslations } from "next-intl"
 import { CiSearch } from "react-icons/ci"
 import { useDebouncedCallback } from "@/hooks/useDebouncedCallback"
 
@@ -9,6 +10,7 @@ type Props = {
   onSearch: (q: string) => void
 }
 export default function SearchInput({ defaultValue, onSearch }: Props) {
+  const t = useTranslations("ShopPage.search")
   const [value, setValue] = useState(defaultValue)
 
   // If the search in the URL changes from outside this input (the back
@@ -30,11 +32,11 @@ export default function SearchInput({ defaultValue, onSearch }: Props) {
         setValue(e.currentTarget.value)
         debouncedSearch(e.currentTarget.value.trim())
       }}
-      leftSection={<CiSearch size={20} />}
+      leftSection={<CiSearch aria-hidden size={20} />}
       rightSection={
         value ? (
           <CloseButton
-            aria-label="Clear search"
+            aria-label={t("clear")}
             onClick={() => {
               setValue("")
               onSearch("")
@@ -44,8 +46,11 @@ export default function SearchInput({ defaultValue, onSearch }: Props) {
       }
       size="md"
       radius="md"
-      placeholder="Search for products"
-      aria-label="Search for products"
+      placeholder={t("placeholder")}
+      aria-label={t("label")}
+      // Product names come from the API in English, so let the browser
+      // pick the text direction from what the user types.
+      dir="auto"
       className="w-full"
     />
   )

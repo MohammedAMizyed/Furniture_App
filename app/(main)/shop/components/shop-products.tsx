@@ -2,6 +2,7 @@
 import { useRef } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Pagination, Select } from "@mantine/core"
+import { useTranslations } from "next-intl"
 import { useProductsBySearch } from "@/hooks/useProductsBySearch"
 import {
   isSortValue,
@@ -17,6 +18,7 @@ import SearchInput from "./search-input"
 // instead of useState, so a filtered page can be shared or refreshed,
 // and the browser's back button works.
 export default function ShopProducts() {
+  const t = useTranslations("ShopPage")
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -79,15 +81,16 @@ export default function ShopProducts() {
 
         <p className="text-[15px] text-[#616161] md:flex-1" aria-live="polite">
           {isPending
-            ? "Loading products..."
-            : total === 0
-              ? "No results"
-              : `Showing ${from}–${to} of ${total} ${total === 1 ? "result" : "results"}`}
+            ? t("toolbar.loading")
+            : t("toolbar.results", { from, to, total })}
         </p>
 
         <Select
-          aria-label="Sort products"
-          data={SORT_OPTIONS.map((option) => ({ ...option }))}
+          aria-label={t("toolbar.sortLabel")}
+          data={SORT_OPTIONS.map((option) => ({
+            value: option.value,
+            label: t(`toolbar.sortOptions.${option.labelKey}`),
+          }))}
           value={sort}
           onChange={(value) => {
             if (isSortValue(value)) updateParams({ sort: value, page: 1 })
@@ -117,6 +120,13 @@ export default function ShopProducts() {
             total={totalPages}
             siblings={1}
             boundaries={1}
+            // Mantine already flips the arrow icons in RTL (mantine-rotate-rtl).
+            getControlProps={(control) => ({
+              "aria-label": t(`pagination.${control}`),
+            })}
+            getItemProps={(item) => ({
+              "aria-label": t("pagination.page", { page: item }),
+            })}
           />
         </div>
       )}

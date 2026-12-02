@@ -1,6 +1,4 @@
 "use client"
-import Image from "next/image"
-import keyLogin from "../../../../public/keyforlogin.png"
 import { Button, PasswordInput, TextInput } from "@mantine/core"
 import z from "zod"
 import { SubmitHandler, useForm } from "react-hook-form"
@@ -8,20 +6,31 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { notifications } from "@mantine/notifications"
+import { useTranslations } from "next-intl"
+import { useMemo } from "react"
 import { useRegister } from "@/hooks/auth/useRegister"
+import type { Translator } from "../../components/translator"
+import FormHeading from "../../components/form-heading"
+import { BRAND_COLOR, inputClassNames, linkClassName } from "@/app/components/ui/form-styles"
 
-export default function RegisterForm() {
-  const formSchema = z.object({
-    firstName: z.string().trim().min(3, "The first name must be at least 3 characters"),
-    lastName: z.string().trim().min(3, "The last name must be at least 3 characters"),
+const createSchema = (t: Translator) =>
+  z.object({
+    firstName: z.string().trim().min(3, t("firstNameMin", { min: 3 })),
+    lastName: z.string().trim().min(3, t("lastNameMin", { min: 3 })),
     age: z
       .string()
       .trim()
-      .regex(/^d+$/, "The age must be a number")
-      .refine((value) => Number(value) >= 18, "You must be at least 18 years old"),
-    password: z.string().min(6, "The password must be at least 6 characters"),
+      .regex(/^d+$/, t("ageNumber"))
+      .refine((value) => Number(value) >= 18, t("ageMin", { min: 18 })),
+    password: z.string().min(6, t("passwordMin", { min: 6 })),
   })
-  type formSchemaType = z.infer<typeof formSchema>
+type formSchemaType = z.infer<ReturnType<typeof createSchema>>
+
+export default function RegisterForm() {
+  const t = useTranslations("Auth.register")
+  const tv = useTranslations("Auth.validation")
+  const formSchema = useMemo(() => createSchema(tv), [tv])
+
   const {
     register,
     handleSubmit,
@@ -45,8 +54,8 @@ export default function RegisterForm() {
       {
         onSuccess: () => {
           notifications.show({
-            title: "Account created successfully",
-            message: "You can log in now",
+            title: t("successTitle"),
+            message: t("successMessage"),
             color: "green",
             position: "top-center",
           })
@@ -54,8 +63,8 @@ export default function RegisterForm() {
         },
         onError: () => {
           notifications.show({
-            title: "Registration failed",
-            message: "Something went wrong, please try again later",
+            title: t("errorTitle"),
+            message: t("errorMessage"),
             color: "red",
             position: "top-center",
           })
@@ -63,109 +72,73 @@ export default function RegisterForm() {
       },
     )
   }
+
   return (
     <div>
-      <div>
-        <div className="flex justify-center">
-          <Image className="w-[100px] h-[100px]" alt="" src={keyLogin} />
+      <FormHeading title={t("title")} subtitle={t("subtitle")} />
+
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextInput
+            {...register("firstName")}
+            autoComplete="given-name"
+            size="md"
+            radius="md"
+            classNames={inputClassNames}
+            label={t("firstNameLabel")}
+            placeholder={t("firstNamePlaceholder")}
+            error={errors.firstName?.message}
+          />
+          <TextInput
+            {...register("lastName")}
+            autoComplete="family-name"
+            size="md"
+            radius="md"
+            classNames={inputClassNames}
+            label={t("lastNameLabel")}
+            placeholder={t("lastNamePlaceholder")}
+            error={errors.lastName?.message}
+          />
         </div>
-        <h1 className="text-2xl my-3 font-black text-center">
-          Create New Account
-        </h1>
-      </div>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <TextInput
-          {...register("firstName")}
-          classNames={{
-            input:
-              "border-b-2! focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
-          }}
-          className="mt-2!"
-          variant=""
-          size="md"
-          label="First Name"
-          placeholder="Enter First Name"
-        />{" "}
-        {errors.firstName && (
-          <span className="text-red-700 text-[13px]">
-            {errors.firstName.message}
-          </span>
-        )}
-        <TextInput
-          {...register("lastName")}
-          classNames={{
-            input:
-              "border-b-2! focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
-          }}
-          className="mt-2"
-          variant=""
-          size="md"
-          radius="sm"
-          label="Last Name"
-          placeholder="Enter Last Name"
-        />
-        {errors.lastName && (
-          <span className="text-red-700 text-[13px]">
-            {errors.lastName.message}
-          </span>
-        )}
         <TextInput
           {...register("age")}
-          classNames={{
-            label: "",
-            input:
-              "border-b-2! duration-200 focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
-          }}
-          className="mt-2"
-          variant=""
+          inputMode="numeric"
           size="md"
-          radius="sm"
-          label="Age"
-          placeholder="Enter Your Age"
+          radius="md"
+          classNames={inputClassNames}
+          label={t("ageLabel")}
+          placeholder={t("agePlaceholder")}
+          error={errors.age?.message}
         />
-        {errors.age && (
-          <span className="text-red-700 text-[13px]">{errors.age.message}</span>
-        )}
         <PasswordInput
           {...register("password")}
-          classNames={{ input: "border-b-2! duration-200 focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black" }}
-          className="mt-2"
+          autoComplete="new-password"
           size="md"
-          label="Password"
-          placeholder="Enter Password"
+          radius="md"
+          classNames={inputClassNames}
+          label={t("passwordLabel")}
+          placeholder={t("passwordPlaceholder")}
+          error={errors.password?.message}
         />
-        {errors.password && (
-          <span className="text-red-700 text-[13px]">
-            {errors.password.message}
-          </span>
-        )}
+
         <Button
           loading={isPending}
-          className="my-1!"
           type="submit"
-          color="#B88E2F"
-          variant={"filled"}
-          w={"100%"}
+          color={BRAND_COLOR}
+          size="md"
+          radius="md"
+          fullWidth
+          className="mt-2"
         >
-          Register
+          {t("submit")}
         </Button>
-        <div>
-          <Link
-            href="/auth/forgot-password"
-            className="block my-2 cursor-pointer font-medium text-[#B88E2F]"
-          >
-            Forgot My Password?
+
+        <p className="mt-2 text-center text-sm text-[#616161]">
+          {t("haveAccount")}{" "}
+          <Link className={linkClassName} href="/auth/login">
+            {t("loginLink")}
           </Link>
-          <h4 className="text-center">
-            Already have an account?
-            <Link
-              className=" cursor-pointer font-bold text-[#B88E2F]"
-              href={`/auth/login`}
-            >
-              Log In
-            </Link>
-          </h4>
-        </div>
+        </p>
       </form>
     </div>
   )

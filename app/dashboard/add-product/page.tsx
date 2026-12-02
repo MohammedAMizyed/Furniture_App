@@ -1,14 +1,24 @@
+import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import AddProductForm from "./components/add-product-forn"
+import PageHeader from "../components/page-header"
 
-export default function page() {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Dashboard.addProduct.metadata")
+
+  return {
+    title: t("title"),
+    description: t("description"),
+  }
+}
+
+export default async function page() {
+  const t = await getTranslations("Dashboard.addProduct")
+
   return (
-    <div className="flex justify-center items-center   h-screen ">
-      <div className="p-10 bg-[#F9F1E7] rounded-2xl">
-        <h1 className="text-3xl font-bold mb-5 text-[#696969]">
-          Add A New Product
-        </h1>
-        <AddProductForm />
-      </div>
-    </div>
+    <>
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <AddProductForm />
+    </>
   )
 }

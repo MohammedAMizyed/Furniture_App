@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import LocalizedPage from "../../components/i18n/localized-page"
 import LandingPages from "../../components/layout/landing"
 import Advantages from "../../components/layout/advantages"
 import OurStory from "./components/our-story"
@@ -23,14 +22,12 @@ export default function AboutPage() {
   return (
     <>
       <LandingPages />
-      <LocalizedPage>
-        <OurStory />
-        <Stats />
-        <OurValues />
-        <OurJourney />
-        <OurTeam />
-        <CallToAction />
-      </LocalizedPage>
+      <OurStory />
+      <Stats />
+      <OurValues />
+      <OurJourney />
+      <OurTeam />
+      <CallToAction />
       <Advantages />
     </>
   )

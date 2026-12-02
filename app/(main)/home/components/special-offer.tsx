@@ -52,7 +52,7 @@ export default async function SpecialOffer() {
             className="absolute top-6 flex h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-[#B88E2F] font-bold shadow-xl ltr:right-6 rtl:left-6"
           >
             <span className="text-3xl leading-none">30%</span>
-            <span className="text-xs">OFF</span>
+            <span className="text-xs">{t("badgeOff")}</span>
           </div>
         </div>
       </div>

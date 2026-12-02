@@ -1,21 +1,29 @@
 "use client"
-import Image from "next/image"
-import keyLogin from "../../../../public/keyforlogin.png"
-import { Button, TextInput } from "@mantine/core"
+import { Button, PasswordInput, TextInput } from "@mantine/core"
 import z from "zod"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
 import { useLogIn } from "@/hooks/auth/useLogIn"
 import { notifications } from "@mantine/notifications"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useMemo } from "react"
+import type { Translator } from "../../components/translator"
+import FormHeading from "../../components/form-heading"
+import { BRAND_COLOR, inputClassNames, linkClassName } from "@/app/components/ui/form-styles"
+
+const createSchema = (t: Translator) =>
+  z.object({
+    username: z.string().min(3, t("usernameMin", { min: 3 })),
+    password: z.string().min(6, t("passwordMin", { min: 6 })),
+  })
+type formSchemaType = z.infer<ReturnType<typeof createSchema>>
 
 export default function LogInForm() {
-  const formSchema = z.object({
-    username: z.string().min(3, "The username must be at least 3 characters"),
-    password: z.string().min(6, "The password must be at lest 6 characters"),
-  })
-  type formSchemaType = z.infer<typeof formSchema>
+  const t = useTranslations("Auth.login")
+  const tv = useTranslations("Auth.validation")
+  const formSchema = useMemo(() => createSchema(tv), [tv])
+
   const {
     register,
     handleSubmit,
@@ -24,26 +32,24 @@ export default function LogInForm() {
     resolver: zodResolver(formSchema),
   })
   const { isPending, mutate } = useLogIn()
-  const router = useRouter()
   const onSubmit: SubmitHandler<formSchemaType> = (data) => {
     mutate(
       { password: data.password, username: data.username, expiresInMins: 60 },
       {
         onSuccess: () => {
           notifications.show({
-            title: "The Log In Is Successfully",
+            title: t("successTitle"),
             message: "",
             color: "green",
             priority: 10,
             position: "top-center",
           })
           window.location.href = "/"
-          // router.push("/")
         },
         onError: (err) => {
           notifications.show({
-            title: "LogIn Field",
-            message: "There is something went wrong tray again later",
+            title: t("errorTitle"),
+            message: t("errorMessage"),
             color: "red",
             priority: 10,
             position: "top-center",
@@ -52,84 +58,58 @@ export default function LogInForm() {
         },
       },
     )
-    console.log(data)
   }
+
   return (
     <div>
-      <div>
-        <div className="flex justify-center">
-          <Image className="w-[100px] h-[100px]" alt="" src={keyLogin} />
-        </div>
-        <h1 className="text-2xl my-5 font-black text-center">
-          Log In To Your Account
-        </h1>
-      </div>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <FormHeading title={t("title")} subtitle={t("subtitle")} />
+
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         <TextInput
           {...register("username")}
-          classNames={{
-            label: "",
-            input:
-              "border-b-2! focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
-          }}
-          className="mt-5"
-          variant=""
+          autoComplete="username"
           size="md"
-          label="User Name"
-          placeholder="Enter Your Name"
+          radius="md"
+          classNames={inputClassNames}
+          label={t("usernameLabel")}
+          placeholder={t("usernamePlaceholder")}
+          error={errors.username?.message}
         />
-        {errors.username && (
-          <span className="text-red-700 text-[13px]">
-            {errors.username.message}
-          </span>
-        )}
-        <TextInput
+        <PasswordInput
           {...register("password")}
-          classNames={{
-            label: "",
-            input:
-              "border-b-2! focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
-          }}
-          className="mt-5"
-          variant=""
+          autoComplete="current-password"
           size="md"
-          radius="sm"
-          label="Password"
-          placeholder="Enter Your Password"
+          radius="md"
+          classNames={inputClassNames}
+          label={t("passwordLabel")}
+          placeholder={t("passwordPlaceholder")}
+          error={errors.password?.message}
         />
-        {errors.password && (
-          <span className="text-red-700 text-[13px]">
-            {errors.password.message}
-          </span>
-        )}
+
+        <Link
+          href="/auth/forgot-password"
+          className={`-mt-1 self-end text-sm ${linkClassName}`}
+        >
+          {t("forgotPassword")}
+        </Link>
+
         <Button
           loading={isPending}
-          className="my-5!"
           type="submit"
-          color="#B88E2F"
-          variant={"filled"}
-          w={"100%"}
+          color={BRAND_COLOR}
+          size="md"
+          radius="md"
+          fullWidth
         >
-          Log In
+          {t("submit")}
         </Button>
 
-        <div>
-          <Link
-            href="/auth/forgot-password"
-            className="block my-2 cursor-pointer font-medium text-[#B88E2F]"
-          >
-            Forgot My Password?
+        <p className="mt-2 text-center text-sm text-[#616161]">
+          {t("noAccount")}{" "}
+          <Link className={linkClassName} href="/auth/register">
+            {t("registerLink")}
           </Link>
-          <h4 className="text-center">
-            Don&apos;t have an account?
-            <Link
-              className=" cursor-pointer font-bold text-[#B88E2F]"
-              href={`/auth/register`}
-            >
-              Create New Account
-            </Link>
-          </h4>
-        </div>
+        </p>
       </form>
     </div>
   )

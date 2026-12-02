@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts")
 
 const nextConfig: NextConfig = {
   /* config options here */
+  allowedDevOrigins: ["10.0.0.10"], // <--- أضف هذا السطر هنا
   images: {
     remotePatterns: [
       {

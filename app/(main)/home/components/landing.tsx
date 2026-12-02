@@ -24,9 +24,8 @@ export default async function LandingHomePage() {
       {/*
         The photo's subject (chair + plant) is on the left, so the card stays
         on the right in both languages instead of flipping with the direction.
-        pb-24 on mobile leaves room for the floating language button.
       */}
-      <div className="container flex w-full pt-6 pb-24 ltr:justify-end rtl:justify-start sm:py-12">
+      <div className="container flex w-full py-6 ltr:justify-end rtl:justify-start sm:py-12">
         <div className="w-full max-w-[580px] rounded-2xl border border-white/70 bg-[#FFF3E3]/95 p-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] backdrop-blur-md motion-safe:animate-fade-up sm:p-10 lg:p-12">
           <p className="flex items-center gap-3 text-sm font-semibold text-[#333] ltr:uppercase ltr:tracking-[0.2em] rtl:text-base">
             <span aria-hidden className="h-px w-10 bg-[#B88E2F]" />

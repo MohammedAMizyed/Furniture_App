@@ -16,8 +16,17 @@ export default async function LocalizedPage({
 
   return (
     <NextIntlClientProvider>
-      <div lang={locale} dir={getDirection(locale)}>
-        <div className="fixed bottom-6 inset-e-6 z-50">
+      {/*
+        flow-root stops the first section's top margin from collapsing through
+        this wrapper, so the switcher always sits inside the page's top edge.
+      */}
+      <div lang={locale} dir={getDirection(locale)} className="relative flow-root">
+        {/*
+          Not `fixed` to a screen corner on purpose: hosting/dev widgets
+          (Netlify badge, React Query devtools, Next.js indicator) live in the
+          bottom corners and were covering it, especially on phones.
+        */}
+        <div className="absolute top-4 z-30 ltr:right-4 rtl:left-4 sm:top-6 sm:ltr:right-6 sm:rtl:left-6">
           <LanguageSwitcher />
         </div>
         {children}

@@ -21,21 +21,16 @@ export default function Page() {
     )
   if (!data)
     return (
-      <div className="text-bold flex justify-center item-center text-4xl h-screen">
+      <div className="font-bold flex justify-center items-center text-4xl h-screen">
         There is no data
       </div>
     )
   return (
-    <div className="min-h-screen container bg-[#0b0f19]!">
-      <div className="relative">
-        <div className="absolute top-10 right-0 sm:top-10 sm:right-10 z-50">
-          <Button
-            component={Link}
-            href="/"
-            variant="outline"
-            c="white"
-            style={{ cursor: "pointer" }}
-          >
+    // Full-width dark background; the container only limits the content width
+    <div className="min-h-screen bg-[#0b0f19]">
+      <div className="container py-6 sm:py-10">
+        <div className="flex justify-end mb-4">
+          <Button component={Link} href="/" variant="outline" c="white">
             Home
           </Button>
         </div>

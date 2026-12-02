@@ -46,6 +46,29 @@ body {
   --mantine-font-family: var(--font-arabic), sans-serif;
 }
 
+/* Glass surfaces used by the profile page */
+@utility glass-card {
+  background: linear-gradient(
+    145deg,
+    rgb(30 41 59 / 0.55),
+    rgb(15 23 42 / 0.75)
+  );
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@utility glass-panel {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(8px);
+}
+
+@utility glow-effect {
+  box-shadow:
+    0 0 0 1px rgb(34 211 238 / 0.06),
+    0 20px 60px -20px rgb(34 211 238 / 0.25);
+}
+
 /* Custom Container */
 @utility container {
   margin-inline: auto;

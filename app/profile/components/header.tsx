@@ -11,7 +11,7 @@ type Props = {
 }
 export default function Header({ data }: Props) {
   return (
-    <div className="bg-[#0b0f19]">
+    <div>
       <div className="glass-card rounded-3xl p-6 lg:p-8 mb-8 relative overflow-hidden glow-effect">
         <div className="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -59,7 +59,13 @@ export default function Header({ data }: Props) {
               iconColor="text-red-400"
               label="Blood Group"
               value={data.bloodGroup}
-              sub="Universal Donor type"
+              sub={
+                data.bloodGroup === "O-"
+                  ? "Universal Donor type"
+                  : data.bloodGroup === "AB+"
+                    ? "Universal Recipient type"
+                    : "Blood Type"
+              }
             />
             <MetricCard
               icon={FaRulerVertical}

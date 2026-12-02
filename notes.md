@@ -572,3 +572,98 @@ DummyJSON ما فيه أي endpoint لاسترجاع كلمة السر، وما 
 
 ## ما تغيّر
 - **`shop/[product]/components/product-details.tsx`**: فيه نفس منطق الإضافة القديم ورسائل "This Product in your cart right know". ما لمسته لأنه برّا الكارد.
+
+---
+
+# إصلاح زر تغيير اللغة (كان تحت شارة Netlify)
+
+## المشكلة
+زر اللغة كان `fixed` بالزاوية تحت (`bottom-6 right-6`). هاي الزوايا بتحط فيها أدوات ثانية أشياءها:
+- **شارة "Powered by Netlify"** عالموقع المرفوع. **هاي مش من كود المشروع** (دوّرت بكل الملفات وما لقيت ولا كلمة "netlify")، Netlify هو اللي بيضيفها للصفحة بعد الرفع.
+- **React Query Devtools** (الدائرة الملونة تحت عاليمين) وقت الـ dev.
+- **مؤشر Next.js** (الـ N تحت عاليسار) وقت الـ dev.
+
+عالموبايل الشاشة صغيرة، فكانوا بيطلعوا فوق بعض والزر ما بينضغط.
+
+## الحل
+- **`app/components/i18n/localized-page.tsx`**: الزر ما عاد `fixed` بزاوية الشاشة. صار **`absolute` بأعلى محتوى الصفحة**، تحت الهيدر على طول (`top-4` عالموبايل و`top-6` عالكمبيوتر)، عاليمين بالإنجليزي وعاليسار بالعربي.
+  - هيك ما بيتلاقى أبداً مع أي إشي بالزوايا اللي تحت، مهما كان (Netlify، devtools، chat widget...).
+  - بيتحرك مع الصفحة لما تعمل scroll، زي الهيدر.
+  - ضفت `flow-root` للـ wrapper. بدونه الـ `margin` تبع أول قسم بصفحة About بيطلع لبرّا الـ div، والزر بيلزق فوق نص "قصتنا".
+- **`app/(main)/home/components/landing.tsx`**: شلت `pb-24` اللي كنت ضايفه للـ Hero عالموبايل عشان يترك مكان للزر العائم. ما عاد إله لزوم، فرجع `py-6`.
+
+### ليش مش بالهيدر؟
+الهيدر مشترك بين كل الصفحات، وعشان يعرف اللغة لازم الـ layout يقرأ الكوكي. هيك **كل الصفحات** (Shop وCart وFavorite...) بتصير dynamic بدل static، والزر ما إله فايدة بالصفحات اللي مش مترجمة أصلاً.
+
+### بالنسبة لشارة Netlify نفسها
+ما بنقدر نشيلها من الكود لأنها مش منّا. إذا بدك تشيلها لازم من إعدادات الموقع على Netlify. بس هلق الزر بعيد عنها، فما عاد في مشكلة حتى لو ضلت.
+
+## الفحص
+جربت على سيرفر الـ dev (`localhost:3000`) بـ headless Chrome، مع touch emulation عالموبايل. جربت 5 حالات:
+- Home على 390px بالإنجليزي
+- Home على 390px بالعربي
+- About على 390px بالعربي
+- Home على 1440px
+- About على 1440px
+
+بكل حالة:
+- الزر ظاهر كامل جوا الشاشة.
+- `document.elementFromPoint` بنص الزر بيرجّع الزر نفسه، يعني **ما في إشي فوقه**.
+- **ضغطة ماوس حقيقية** (`Input.dispatchMouseEvent`) بتغيّر اللغة: الـ `dir` بيصير `rtl`/`ltr`، والكوكي بيصير `ar`/`en`، ونص الزر بيتبدّل.
+
+وكمان:
+- `tsc` و`eslint` نظاف، و`next build` نجح.
+- مرة رجّع سيرفر الـ dev خطأ 500 بالصفحة الرئيسية، وكان وقت ما كان بيعمل recompile لتعديلاتي. لما رجعت جربت صار يرجّع 200.
+- **ما جربت عالموقع المرفوع على Netlify** لأنه ما عندي الرابط.
+
+---
+
+# إصلاح صفحة البروفايل (`/profile`)
+
+## المشكلة الأساسية: الصفحة كانت بتضرب (crash)
+لما تعمل login وتفتح `/profile` كان يطلع **"This page couldn't load"**، وبالـ console:
+```
+TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+```
+
+**السبب:** الـ route تبع `app/api/auth/me/route.ts` بيرجّع اليوزر **ملفوف** جوا `user`:
+```ts
+return NextResponse.json({ user })   // => { user: { firstName, role, hair, ... } }
+```
+بس `authServices.me()` كان بيرجّع `response.data` زي ما هو، والصفحة كانت بتتعامل معه كأنه اليوزر نفسه. يعني `data.role` و`data.hair` كانوا `undefined`، فـ `data.role.toUpperCase()` و`data.hair.type` بيضربوا والصفحة كلها بتوقع.
+
+**الحل** (`services/auth.ts`): `me()` صار يفك الـ `user` ويرجّعه، ومعطيله type:
+```ts
+const response = await axios.get<{ user: MeResponse }>("/api/auth/me")
+return response.data.user
+```
+هيك كمان `useMe()` صار بيرجّع `MeResponse` بدل `any`، فلو صار في غلط زي هاد مرة ثانية الـ TypeScript بيمسكه.
+
+## مشاكل ثانية بالشكل (بانت بعد ما رجعت الصفحة تفتح)
+1. **الكارد الرئيسي كان بدون شكل:** الكلاسات `glass-card` و`glass-panel` و`glow-effect` مستخدمة بالصفحة بس **مش معرّفة بأي مكان** بالـ CSS، فالكارد ما إله خلفية ولا border.
+   - **الحل:** عرّفتهم كـ `@utility` بـ `app/globals.css` (خلفية شفافة، border خفيف، blur، وglow).
+2. **شرايط بيضا عاليمين وعاليسار بالشاشات الكبيرة:** الخلفية الغامقة كانت على الـ `container` بس، والـ container عرضه محدود.
+   - **الحل** (`app/profile/page.tsx`): الخلفية صارت على div بعرض الشاشة كامل، والـ `container` جواه بس عشان يحدد عرض المحتوى. وشلت `bg-[#0b0f19]` المكررة من `header.tsx`.
+3. **زر Home كان فوق الكارد:** كان `absolute`، عالموبايل كان لازق بالصورة.
+   - **الحل:** صار بسطر لحاله فوق الكارد (`flex justify-end`).
+4. **قيم ثابتة غلط:**
+   - **BMI** كان مكتوب ثابت `16.9 (Lean)` لكل اليوزرز. صار بينحسب من الوزن والطول: `weight / (height/100)²` مع تصنيفات WHO (Underweight / Normal / Overweight / Obese).
+   - تحت فصيلة الدم كان مكتوب "Universal Donor type" لكل اليوزرز، مع إنه صح بس لـ `O-`. صار: `O-` = Universal Donor، و`AB+` = Universal Recipient، والباقي "Blood Type".
+5. **أشياء صغيرة:**
+   - `item-center` و`text-bold` بشاشة "There is no data" كانوا غلط، والصح `items-center` و`font-bold`.
+   - شلت المسافات الزايدة من آخر القيم بالـ Footer.
+   - حطيت قسم Physical Traits بكارد زي اللي فوقه.
+
+## الملفات اللي تغيّرت
+- `services/auth.ts`
+- `app/profile/page.tsx`
+- `app/profile/components/header.tsx`
+- `app/profile/components/footer.tsx`
+- `app/globals.css`
+
+## الفحص
+- جربت على سيرفر dev بـ headless Chrome: عملت login بـ `emilys` من DummyJSON، وفتحت `/profile` على 390px و1440px.
+  - **قبل:** "This page couldn't load" + `TypeError` بالحالتين.
+  - **بعد:** الصفحة بتفتح، ما في ولا error بالـ console، وما في scroll أفقي.
+- `tsc` نظيف، و`eslint` ما فيه errors. في warningين **كانوا موجودين من قبل**: `<img>` بـ `header.tsx`، و`api` مش مستخدم بـ `services/auth.ts`.
+- `next build` نجح.

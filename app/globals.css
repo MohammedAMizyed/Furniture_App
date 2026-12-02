@@ -12,6 +12,22 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Entrance animation used by the home hero (animate-fade-up) */
+@theme {
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -24,6 +40,12 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Arabic sections (LocalizedPage sets lang="ar") use Cairo instead of Poppins */
+[lang="ar"] {
+  font-family: var(--font-arabic), sans-serif;
+  --mantine-font-family: var(--font-arabic), sans-serif;
+}
+
 /* Custom Container */
 @utility container {
   margin-inline: auto;

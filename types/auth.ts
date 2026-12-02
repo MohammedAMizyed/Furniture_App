@@ -7,7 +7,13 @@ export interface LogIn {
 export interface Register {
   firstName: string
   lastName: string
-  age: number | string
+  age: number
+  username: string
+  password: string
+}
+
+export interface ForgotPassword {
+  email: string
 }
 
 export interface LogInResponse {

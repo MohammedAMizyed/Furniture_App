@@ -6,6 +6,8 @@ type SearchProps = {
   q: string
   limit: number
   skip: number
+  sortBy?: string
+  order?: "asc" | "desc"
 }
 export const productsServices = {
   getByCategory: async ({
@@ -29,12 +31,14 @@ export const productsServices = {
     const response = await api.get<Product>(`/products/${id}`)
     return response.data
   },
-  getBySearch: async ({ q, limit, skip }: SearchProps) => {
+  getBySearch: async ({ q, limit, skip, sortBy, order }: SearchProps) => {
     const response = await api.get<ProductsTypeResponse>(`/products/search`, {
       params: {
         q,
         limit,
         skip,
+        sortBy,
+        order,
       },
     })
     return response.data

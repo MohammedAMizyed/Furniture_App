@@ -114,9 +114,12 @@ export default function LogInForm() {
         </Button>
 
         <div>
-          <h3 className="my-2  cursor-pointer font-medium text-[#B88E2F]">
-            Forget My Password?
-          </h3>
+          <Link
+            href="/auth/forgot-password"
+            className="block my-2 cursor-pointer font-medium text-[#B88E2F]"
+          >
+            Forgot My Password?
+          </Link>
           <h4 className="text-center">
             Don&apos;t have an account?
             <Link

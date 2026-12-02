@@ -1,162 +1,200 @@
 "use client"
+
+import usePersistHydrated from "@/hooks/usePersistHydrated"
 import useCartStore from "@/stores/useCart"
 import useFavorite from "@/stores/useFavorite"
 import { Product } from "@/types/product"
-import { Button, ScrollArea } from "@mantine/core"
+import { formatPrice } from "@/utils/format-price"
+import { ActionIcon, Button } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
+import { useTranslations } from "next-intl"
+import Image from "next/image"
 import Link from "next/link"
-import { CiShare2 } from "react-icons/ci"
-import { GiLoveHowl } from "react-icons/gi"
+import { FaStar } from "react-icons/fa"
+import {
+  MdCheck,
+  MdFavorite,
+  MdFavoriteBorder,
+  MdOutlineShoppingCart,
+} from "react-icons/md"
+
 type Props = { product: Product }
+
+const LOW_STOCK = 5
+
 export default function ProductCard({ product }: Props) {
-  const { add, products } = useCartStore()
-  const { add: addFav, products: favProducts } = useFavorite()
-  const handleAddProduct = (product: Product) => {
-    const filterProduct = products.some((item) => item.id === product.id)
-    add(product)
-    if (filterProduct) {
-      notifications.show({
-        title: "The Product Already Exist In Your Cart",
-        message: "",
-        color: "red",
-        priority: 10,
-        position: "top-center",
-      })
-    } else {
-      notifications.show({
-        title: "Add Successfully",
-        message: "This Product in your cart right know🌟",
-        position: "top-center",
-      })
-    }
+  const t = useTranslations("ProductCard")
+
+  // Select only what we need so the card doesn't re-render on unrelated changes
+  const addToCart = useCartStore((state) => state.add)
+  const isInCart = useCartStore((state) =>
+    state.products.some((item) => item.id === product.id),
+  )
+  const addFavorite = useFavorite((state) => state.add)
+  const removeFavorite = useFavorite((state) => state.delete)
+  const isFavoriteStored = useFavorite((state) =>
+    state.products.some((item) => item.id === product.id),
+  )
+
+  // Persisted stores are empty on the server: only show their state after hydration
+  const cartHydrated = usePersistHydrated(useCartStore)
+  const favoritesHydrated = usePersistHydrated(useFavorite)
+  const inCart = cartHydrated && isInCart
+  const isFavorite = favoritesHydrated && isFavoriteStored
+
+  const href = `/shop/${product.id}`
+  const discount = Math.round(product.discountPercentage)
+  const originalPrice =
+    discount >= 1 ? product.price / (1 - product.discountPercentage / 100) : null
+  const outOfStock = product.stock <= 0
+  const lowStock = !outOfStock && product.stock <= LOW_STOCK
+
+  function handleAddToCart() {
+    addToCart(product)
+    notifications.show({
+      title: t("addedToCart"),
+      message: product.title,
+      position: "top-center",
+    })
   }
-  const handleAddProductToFav = (product: Product) => {
-    const isExistInFav = favProducts.some((item) => item.id == product.id)
-    if (isExistInFav) {
+
+  function handleToggleFavorite() {
+    if (isFavorite) {
+      removeFavorite(product.id)
       notifications.show({
-        title: "The Product Already Exist In Your Cart",
-        message: "",
-        color: "red",
-        priority: 10,
+        title: t("removedFromFavorites"),
+        message: product.title,
         position: "top-center",
       })
       return
     }
-    addFav(product)
+    addFavorite(product)
     notifications.show({
-      title: "Add Successfully",
-      message: "This Product in your cart right know🌟",
+      title: t("addedToFavorites"),
+      message: product.title,
       position: "top-center",
     })
   }
 
   return (
-    <div className="group  bg-[#F4F5F7] relative overflow-hidden">
-      <div className="hidden sm:block opacity-0 transition-opacity duration-00 group-hover:opacity-100 absolute top-0 left-0 bg-[#3a3a3a7d] h-full w-full">
-        <div className="z-20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          {" "}
-          <div className=" my-2 text-center cursor-pointer text-[24px] font-black p-2 w-[200px] bg-white text-[#B88E2F]">
-            <Button
-              onClick={() => {
-                handleAddProduct(product)
-              }}
-              className="bg-[#fce8cf]! text-black!"
-              variant="filled"
-            >
-              Add To Cart
-            </Button>
-          </div>
-          <div className="text-white flex justify-center items-center gap-5">
-            <Link href={`/shop/${product.id}`}>
-              <div className="cursor-pointer flex gap-1 items-center justify-center">
-                <CiShare2 />
-                Link
-              </div>
-            </Link>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#F0E6D8] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative aspect-square overflow-hidden bg-[#F4F5F7]">
+        {/* Image link is hidden from keyboard/screen readers: the title link below is the real one */}
+        <Link href={href} tabIndex={-1} aria-hidden>
+          <Image
+            src={product.thumbnail || product.images[0]}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+          />
+        </Link>
 
-            <div
-              onClick={() => {
-                handleAddProductToFav(product)
-              }}
-              className="cursor-pointer flex gap-1 items-center justify-center"
-            >
-              <GiLoveHowl />
-              Like
-            </div>
-          </div>
+        <div className="pointer-events-none absolute top-3 flex flex-col items-start gap-2 ltr:left-3 rtl:right-3">
+          {discount >= 1 && (
+            <span className="rounded-full bg-[#E97171] px-2.5 py-1 text-xs font-bold text-white">
+              {/* ltr keeps "-7%" from turning into "7%-" in Arabic */}
+              <span aria-hidden dir="ltr">
+                -{discount}%
+              </span>
+              <span className="sr-only">{t("discount", { discount })}</span>
+            </span>
+          )}
+          {lowStock && (
+            <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#B88E2F] shadow-sm">
+              {t("lowStock", { count: product.stock })}
+            </span>
+          )}
         </div>
-      </div>
-      <div className="z-10 relative max-w-[285px] m-auto  max-h-[300px] overflow-hidden">
-        {
-          // eslint-disable-next-line @next/next/no-img-element
-        }
-        <img
-          className="h-[300px] w-[285px] object-contain"
-          src={product.images[0]}
-          alt={product.title}
-          width={285}
-          height={300}
-        />
-        <div className="absolute top-5 left-5 p-2 w-13  flex justify-center items-center text-white bg-[#B88E2F] h-13 left-0 rounded-[50%]   ">
-          {Math.round(product.discountPercentage)}%
-        </div>
-      </div>
-      <div className="p-3">
-        <ScrollArea
-          className="my-2! h-[48px]! sm:h-[30px]!"
-          type="auto"
-          scrollHideDelay={1500}
+
+        <ActionIcon
+          onClick={handleToggleFavorite}
+          variant="white"
+          color={isFavorite ? "red" : "dark"}
+          radius="xl"
+          size="lg"
+          aria-pressed={isFavorite}
+          aria-label={t(isFavorite ? "removeFromFavorites" : "addToFavorites", {
+            title: product.title,
+          })}
+          className="absolute! top-3 shadow-sm transition-transform hover:scale-110 ltr:right-3 rtl:left-3"
         >
-          <h1 className="text-[17px] font-semibold  mb-5 sm:my-0 ">
-            {product.title}
-          </h1>
-        </ScrollArea>
-        <ScrollArea
-          className="my-2! h-[80px]!"
-          type="auto"
-          scrollHideDelay={1500}
-        >
-          <p className="text-[16px] font-medium ">{product.description}</p>
-        </ScrollArea>
-        <h4 className="text-[20px] font-semibold">{product.price}$</h4>
-        <div className="block sm:hidden">
-          <div className="my-3 text-white flex justify-center items-center gap-3">
-            <Button
-              onClick={() => {
-                handleAddProduct(product)
-              }}
-              className="bg-[#B88E2F]! hover:bg-[#b88f2fcf]! duration-200!"
-            >
-              Add To Cart
-            </Button>
+          {isFavorite ? <MdFavorite size={20} /> : <MdFavoriteBorder size={20} />}
+        </ActionIcon>
+
+        {/*
+          On devices with a mouse the cart button slides up on hover/focus.
+          On touch screens (no hover) it is always visible.
+        */}
+        <div className="absolute inset-x-3 bottom-3 transition-all duration-300 [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+          {inCart ? (
             <Button
               component={Link}
-              href={`/shop/${product.id}`}
+              href="/cart"
+              fullWidth
+              radius="md"
               variant="white"
-              c={"black"}
-              className="bg-[#b88f2f58282]!"
+              color="dark"
+              leftSection={<MdCheck size={18} />}
+              className="shadow-md"
             >
-              <div className=" flex gap-1 items-center justify-center">
-                <CiShare2 size={18} />
-                Link
-              </div>
+              {t("viewInCart")}
             </Button>
+          ) : (
             <Button
-              onClick={() => {
-                handleAddProductToFav(product)
-              }}
-              variant="white"
-              c={"black"}
+              onClick={handleAddToCart}
+              disabled={outOfStock}
+              fullWidth
+              radius="md"
+              leftSection={<MdOutlineShoppingCart size={18} />}
+              className="bg-[#B88E2F]! shadow-md hover:bg-[#a37c25]! disabled:bg-[#d8d2c8]!"
             >
-              {" "}
-              <div className="cursor-pointer flex gap-1 items-center justify-center">
-                <GiLoveHowl />
-                Like
-              </div>
+              {outOfStock ? t("outOfStock") : t("addToCart")}
             </Button>
-          </div>
+          )}
         </div>
       </div>
-    </div>
+
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div
+          className="flex items-center gap-1 text-sm text-[#616161]"
+          role="img"
+          aria-label={t("rating", { rating: product.rating.toFixed(1) })}
+        >
+          <FaStar aria-hidden className="text-[#FFC700]" />
+          <span aria-hidden>{product.rating.toFixed(1)}</span>
+        </div>
+
+        {/*
+          Product data comes from the API in English. dir="auto" keeps the
+          text LTR (so "..." lands at the end), rtl:text-right keeps it aligned
+          with the rest of the card on the Arabic page.
+        */}
+        <h3
+          dir="auto"
+          className="line-clamp-1 text-[17px] font-semibold rtl:text-right"
+        >
+          <Link href={href} className="hover:text-[#B88E2F]">
+            {product.title}
+          </Link>
+        </h3>
+
+        <p dir="auto" className="line-clamp-2 text-sm text-[#898989] rtl:text-right">
+          {product.description}
+        </p>
+
+        <div className="mt-auto flex flex-wrap items-baseline gap-2 pt-2">
+          <span className="text-xl font-semibold">
+            {formatPrice(product.price)}
+          </span>
+          {originalPrice && (
+            <span className="text-sm text-[#B0B0B0] line-through">
+              <span className="sr-only">{t("originalPrice")}: </span>
+              {formatPrice(originalPrice)}
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }

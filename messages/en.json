@@ -1,0 +1,228 @@
+{
+  "LanguageSwitcher": {
+    "label": "العربية",
+    "ariaLabel": "Switch language to Arabic"
+  },
+  "HomePage": {
+    "landing": {
+      "newArrival": "New Arrival",
+      "title": "Discover Our New Collection",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.",
+      "buyNow": "BUY Now"
+    },
+    "categories": {
+      "title": "Browse The Range",
+      "subtitle": "Lorem ipsum dolor sit amet , consectetur adipiscing elit.",
+      "items": {
+        "furniture": "Furniture",
+        "home-decoration": "Home Decoration",
+        "kitchen-accessories": "Kitchen Accessories"
+      }
+    },
+    "ourProducts": {
+      "title": "Our Products",
+      "seeMore": "See"
+    },
+    "rooms": {
+      "label": "Inspiration",
+      "title": "50+ Beautiful rooms inspiration",
+      "description": "Our designers already made a lot of beautiful room prototypes that inspire you.",
+      "exploreMore": "Explore More",
+      "items": {
+        "living": "Living Room",
+        "bedroom": "Bedroom",
+        "dining": "Dining Room"
+      },
+      "itemsCount": "{count} pieces"
+    },
+    "features": {
+      "shipping": {
+        "title": "Free Delivery",
+        "description": "On all orders over $150"
+      },
+      "warranty": {
+        "title": "2-Year Warranty",
+        "description": "On every piece we make"
+      },
+      "payment": {
+        "title": "Secure Payment",
+        "description": "100% protected checkout"
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "We're here whenever you need us"
+      }
+    },
+    "offer": {
+      "label": "Limited Offer",
+      "title": "Up to 30% off the living room collection",
+      "description": "Refresh your space with sofas, tables and decor at our best prices of the season.",
+      "codeLabel": "Use code",
+      "shopNow": "Shop The Sale",
+      "imageAlt": "Living room furniture on sale"
+    },
+    "testimonials": {
+      "label": "Testimonials",
+      "title": "What our customers say",
+      "ratingLabel": "Rated {rating} out of 5",
+      "items": {
+        "maya": {
+          "name": "Maya Collins",
+          "city": "Boston",
+          "quote": "The sofa arrived in three days and it's even better in person. The quality of the fabric is amazing."
+        },
+        "khaled": {
+          "name": "Khaled Mansour",
+          "city": "Amman",
+          "quote": "We furnished our whole dining room from Furniro. Great prices and the team helped us choose every piece."
+        },
+        "emma": {
+          "name": "Emma Rossi",
+          "city": "Milan",
+          "quote": "Solid wood, beautiful finish and easy assembly. My bedroom finally feels finished."
+        }
+      }
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Frequently asked questions",
+      "items": {
+        "delivery": {
+          "question": "How long does delivery take?",
+          "answer": "Most orders arrive within 3–7 business days. Large custom pieces can take up to 3 weeks."
+        },
+        "returns": {
+          "question": "Can I return a product?",
+          "answer": "Yes. You have 30 days to return any item in its original condition, and returns are free."
+        },
+        "assembly": {
+          "question": "Do you offer assembly?",
+          "answer": "Every product comes with simple instructions, and we offer free assembly on orders over $500."
+        },
+        "warranty": {
+          "question": "What does the warranty cover?",
+          "answer": "Our 2-year warranty covers manufacturing defects in materials and workmanship."
+        }
+      }
+    },
+    "newsletter": {
+      "title": "Get 10% off your first order",
+      "description": "Subscribe to our newsletter for new arrivals, design tips and exclusive offers.",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "invalidEmail": "Please enter a valid email address",
+      "successTitle": "You're subscribed!",
+      "successMessage": "Check your inbox for your 10% discount code.",
+      "privacy": "No spam. Unsubscribe any time."
+    }
+  },
+  "AboutPage": {
+    "metadata": {
+      "title": "About Us",
+      "description": "Learn about Furniro: our story, our values and the team behind our furniture."
+    },
+    "story": {
+      "label": "Our Story",
+      "title": "Furniture made with love, built to last",
+      "paragraph1": "Furniro started in 2014 as a small family workshop with one simple idea: everyone deserves beautiful furniture that doesn't fall apart after a year. We began by building tables and chairs for our neighbours, and word quickly spread.",
+      "paragraph2": "Today we design and build more than a thousand pieces for bedrooms, living rooms and dining rooms, but we still follow the same rule: if we wouldn't put it in our own home, we won't sell it.",
+      "livingAlt": "Living room furniture",
+      "bedroomAlt": "Bedroom furniture"
+    },
+    "stats": {
+      "experience": "Years of Experience",
+      "customers": "Happy Customers",
+      "designs": "Furniture Designs",
+      "showrooms": "Showrooms Worldwide"
+    },
+    "values": {
+      "title": "What We Believe In",
+      "subtitle": "Four simple promises that guide every piece we make.",
+      "items": {
+        "craft": {
+          "title": "Handcrafted Quality",
+          "description": "Every piece is built by skilled craftsmen using solid wood and premium fabrics that last for years."
+        },
+        "leaf": {
+          "title": "Sustainable Materials",
+          "description": "We source wood from certified forests and use water-based finishes that are safe for your family."
+        },
+        "design": {
+          "title": "Timeless Design",
+          "description": "Clean lines and warm tones that fit any room today and still look beautiful ten years from now."
+        },
+        "heart": {
+          "title": "Customer First",
+          "description": "Free delivery, easy returns and a support team that actually picks up the phone."
+        }
+      }
+    },
+    "journey": {
+      "title": "Our Journey",
+      "items": {
+        "workshop": {
+          "title": "The First Workshop",
+          "description": "Furniro opens a small workshop and sells its first 50 chairs."
+        },
+        "showroom": {
+          "title": "First Showroom",
+          "description": "Our first showroom opens its doors in New York."
+        },
+        "online": {
+          "title": "Going Online",
+          "description": "We launch our online store and start shipping nationwide."
+        },
+        "global": {
+          "title": "Going Global",
+          "description": "Furniro reaches 18 showrooms and customers in 30 countries."
+        }
+      }
+    },
+    "team": {
+      "title": "Meet The Team",
+      "subtitle": "The people behind every chair, table and sofa.",
+      "members": {
+        "sarah": {
+          "name": "Sarah Johnson",
+          "role": "Founder & CEO",
+          "bio": "Started Furniro in her garage with one table and a big dream."
+        },
+        "omar": {
+          "name": "Omar Haddad",
+          "role": "Head of Design",
+          "bio": "Turns sketches into furniture that feels like home."
+        },
+        "lina": {
+          "name": "Lina Park",
+          "role": "Lead Craftsman",
+          "bio": "15 years of woodworking and still learning every day."
+        },
+        "david": {
+          "name": "David Miller",
+          "role": "Customer Happiness",
+          "bio": "Makes sure every order arrives on time and in one piece."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to make your house a home?",
+      "description": "Browse our collection or talk to our team. We'd love to help you find the perfect piece.",
+      "shopNow": "Shop Now",
+      "contactUs": "Contact Us"
+    }
+  },
+  "ProductCard": {
+    "addToCart": "Add to cart",
+    "viewInCart": "View in cart",
+    "outOfStock": "Out of stock",
+    "addToFavorites": "Add {title} to favorites",
+    "removeFromFavorites": "Remove {title} from favorites",
+    "addedToCart": "Added to cart",
+    "addedToFavorites": "Added to favorites",
+    "removedFromFavorites": "Removed from favorites",
+    "rating": "Rated {rating} out of 5",
+    "discount": "{discount}% off",
+    "originalPrice": "Original price",
+    "lowStock": "Only {count} left"
+  }
+}

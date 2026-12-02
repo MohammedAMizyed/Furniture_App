@@ -10,10 +10,12 @@ import "swiper/css/navigation" // ← ضيفها
 
 import { CategoriesTypeResponse } from "@/types/categories"
 import Image from "next/image"
+import { useLocale } from "next-intl"
 type Props = {
   categoriesData: CategoriesTypeResponse[]
 }
 export default function CategoriesSwiper({ categoriesData }: Props) {
+  const locale = useLocale()
   const categoriesImages: Record<string, typeof furnitureImg> = {
     furniture: furnitureImg,
     "home-decoration": decorationImg,
@@ -21,6 +23,9 @@ export default function CategoriesSwiper({ categoriesData }: Props) {
   }
   return (
     <Swiper
+      // Remount on language change so Swiper picks up the new direction
+      key={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       modules={[Navigation]}
       navigation
       spaceBetween={20}

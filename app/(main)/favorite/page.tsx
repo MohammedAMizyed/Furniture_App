@@ -1,12 +1,19 @@
 import Advantages from "@/app/components/layout/advantages"
-import LandingFavorite from "./components/landing-favorite"
 import LandingPages from "@/app/components/layout/landing"
+import type { Metadata } from "next"
+import FavoritesView from "./components/favorites-view"
 
-export default function page() {
+export const metadata: Metadata = {
+  title: "Favorites",
+}
+
+export default function FavoritePage() {
   return (
     <>
       <LandingPages />
-      <LandingFavorite />
+      <div className="container">
+        <FavoritesView />
+      </div>
       <Advantages />
     </>
   )

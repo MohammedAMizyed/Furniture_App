@@ -1,12 +1,19 @@
 import Advantages from "@/app/components/layout/advantages"
 import LandingPages from "@/app/components/layout/landing"
-import LandingCart from "./components/landing-cart"
+import type { Metadata } from "next"
+import CartView from "./components/cart-view"
 
-export default function page() {
+export const metadata: Metadata = {
+  title: "Cart",
+}
+
+export default function CartPage() {
   return (
     <div>
       <LandingPages />
-      <LandingCart />
+      <div className="container">
+        <CartView />
+      </div>
       <Advantages />
     </div>
   )

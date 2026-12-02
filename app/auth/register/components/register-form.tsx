@@ -1,19 +1,25 @@
 "use client"
 import Image from "next/image"
 import keyLogin from "../../../../public/keyforlogin.png"
-import { Button, TextInput } from "@mantine/core"
+import { Button, PasswordInput, TextInput } from "@mantine/core"
 import z from "zod"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { notifications } from "@mantine/notifications"
+import { useRegister } from "@/hooks/auth/useRegister"
 
 export default function RegisterForm() {
   const formSchema = z.object({
-    firstName: z.string().min(1, "The firstName must be at least 3 characters"),
-    secondName: z
+    firstName: z.string().trim().min(3, "The first name must be at least 3 characters"),
+    lastName: z.string().trim().min(3, "The last name must be at least 3 characters"),
+    age: z
       .string()
-      .min(1, "The secondName must be at least 3 characters"),
-    age: z.string().min(6, "The age must be at lest 18 year"),
+      .trim()
+      .regex(/^d+$/, "The age must be a number")
+      .refine((value) => Number(value) >= 18, "You must be at least 18 years old"),
+    password: z.string().min(6, "The password must be at least 6 characters"),
   })
   type formSchemaType = z.infer<typeof formSchema>
   const {
@@ -24,8 +30,38 @@ export default function RegisterForm() {
     resolver: zodResolver(formSchema),
   })
 
+  const { isPending, mutate } = useRegister()
+  const router = useRouter()
   const onSubmit: SubmitHandler<formSchemaType> = (data) => {
-    console.log(data)
+    mutate(
+      {
+        ...data,
+        age: Number(data.age),
+        // The username is built from the first and last name, e.g. "John Smith" -> "johnsmith"
+        username: (data.firstName + data.lastName)
+          .toLowerCase()
+          .replace(/s+/g, ""),
+      },
+      {
+        onSuccess: () => {
+          notifications.show({
+            title: "Account created successfully",
+            message: "You can log in now",
+            color: "green",
+            position: "top-center",
+          })
+          router.push("/auth/login")
+        },
+        onError: () => {
+          notifications.show({
+            title: "Registration failed",
+            message: "Something went wrong, please try again later",
+            color: "red",
+            position: "top-center",
+          })
+        },
+      },
+    )
   }
   return (
     <div>
@@ -56,7 +92,7 @@ export default function RegisterForm() {
           </span>
         )}
         <TextInput
-          {...register("secondName")}
+          {...register("lastName")}
           classNames={{
             input:
               "border-b-2! focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black",
@@ -65,12 +101,12 @@ export default function RegisterForm() {
           variant=""
           size="md"
           radius="sm"
-          label="Second Name"
-          placeholder="Enter Second Name"
+          label="Last Name"
+          placeholder="Enter Last Name"
         />
-        {errors.secondName && (
+        {errors.lastName && (
           <span className="text-red-700 text-[13px]">
-            {errors.secondName.message}
+            {errors.lastName.message}
           </span>
         )}
         <TextInput
@@ -90,7 +126,21 @@ export default function RegisterForm() {
         {errors.age && (
           <span className="text-red-700 text-[13px]">{errors.age.message}</span>
         )}
+        <PasswordInput
+          {...register("password")}
+          classNames={{ input: "border-b-2! duration-200 focus:border-[#B88E2F]! rounded-none! my-2 border-[#ddd]! border-black" }}
+          className="mt-2"
+          size="md"
+          label="Password"
+          placeholder="Enter Password"
+        />
+        {errors.password && (
+          <span className="text-red-700 text-[13px]">
+            {errors.password.message}
+          </span>
+        )}
         <Button
+          loading={isPending}
           className="my-1!"
           type="submit"
           color="#B88E2F"
@@ -100,24 +150,22 @@ export default function RegisterForm() {
           Register
         </Button>
         <div>
-          <h3 className="my-2   cursor-pointer font-medium text-[#B88E2F]">
-            Forget My Password?
-          </h3>
+          <Link
+            href="/auth/forgot-password"
+            className="block my-2 cursor-pointer font-medium text-[#B88E2F]"
+          >
+            Forgot My Password?
+          </Link>
           <h4 className="text-center">
             Already have an account?
             <Link
               className=" cursor-pointer font-bold text-[#B88E2F]"
-              href={`/auth/logIn`}
+              href={`/auth/login`}
             >
               Log In
             </Link>
           </h4>
         </div>
-        {/* {isPending && (
-        <p className="animate-pulse text-center text-xl font-bold">
-          Loading...
-        </p>
-      )} */}
       </form>
     </div>
   )

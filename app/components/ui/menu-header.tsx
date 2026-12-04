@@ -73,7 +73,7 @@ export default function MenuHeader() {
         })}
 
         <MenuDivider />
-        <div className="block sm:hidden ">
+        <div className="block md:hidden">
           <MenuLabel>{t("menu.pages")}</MenuLabel>
           {headerLinks.map((link) => {
             return (

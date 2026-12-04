@@ -42,9 +42,9 @@ export default function LanguageSwitcher({ compact = false }: Props) {
       >
         <span className="flex items-center gap-1">
           <MdLanguage size={20} aria-hidden />
-          {/* Short code (AR / EN) on phones, full name from sm up */}
-          <span className="sm:hidden font-semibold">{t("short")}</span>
-          <span className="hidden sm:inline">{t("label")}</span>
+          {/* Short code (AR / EN) below lg, full name from lg up */}
+          <span className="lg:hidden font-semibold">{t("short")}</span>
+          <span className="hidden lg:inline whitespace-nowrap">{t("label")}</span>
         </span>
       </Button>
     )

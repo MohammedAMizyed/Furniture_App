@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl"
 
 import {
   Button,
-  Group,
   HoverCard,
   HoverCardDropdown,
   HoverCardTarget,
@@ -107,81 +106,65 @@ export default function Header() {
   const localeAttrs = useLocaleAttrs()
 
   return (
-    <div className="">
-      <div className="h-[80px] flex justify-between items-center gap-1">
-        <div className="flex-1/3 cursor-pointer flex justify-start items-center gap-2">
-          <Link href={"/"}>
-            <Image src={logo} alt={t("logoAlt")} />
-          </Link>
-          <span className="text-[34px] font-bold ">{t("brand")}</span>
-        </div>
-        <div className="sm:hidden ">
-          <div className="flex justify-center items-center gap-1">
-            <LanguageSwitcher compact />
-            <AccountMenu />
+    <header className="border-b border-[#E8E8E8] bg-white">
+      <div className="container h-[80px] flex items-center justify-between gap-4">
+        {/* Logo + brand: dir="ltr" keeps the Latin name in its natural order */}
+        <Link
+          href="/"
+          dir="ltr"
+          className="flex shrink-0 items-center gap-2"
+        >
+          <Image src={logo} alt={t("logoAlt")} className="h-8 w-auto" />
+          <span className="text-[26px] lg:text-[32px] font-bold leading-none">
+            {t("brand")}
+          </span>
+        </Link>
+
+        {/* Page links from md up; below md they live in the burger menu */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-10 xl:gap-16">
+          {headerLinks.map((link) => (
+            <Link
+              key={link.id}
+              href={link.href}
+              className="whitespace-nowrap text-[16px] font-medium transition-colors hover:text-[#B88E2F]"
+            >
+              {t(`links.${link.key}`)}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3 lg:gap-6">
+          <LanguageSwitcher compact />
+          <AccountMenu />
+
+          {/* Icons inline on large screens, inside the burger menu otherwise */}
+          <div className="hidden lg:flex items-center gap-6">
+            {headerIcons.map((icon) => (
+              <HoverCard key={icon.id} width={200} shadow="md">
+                <HoverCardTarget>
+                  <Link
+                    href={icon.path}
+                    aria-label={t(`icons.${icon.key}`)}
+                    className="flex items-center"
+                  >
+                    <Image src={icon.srcImg} className="max-w-25!" alt="" />
+                  </Link>
+                </HoverCardTarget>
+                <HoverCardDropdown {...localeAttrs}>
+                  <Text className="text-center" size="sm">
+                    {t(`icons.${icon.key}`)}
+                  </Text>
+                </HoverCardDropdown>
+              </HoverCard>
+            ))}
+          </div>
+
+          <div className="lg:hidden">
             <MenuHeader />
           </div>
         </div>
-        <div className="hidden sm:block flex-2/3">
-          <div className="flex justify-between items-center">
-            <div className="flex-1/2 flex justify-center items-center gap-18.75">
-              {headerLinks.map((link) => {
-                return (
-                  <div
-                    className="cursor-pointer text-[16px] font-medium"
-                    key={link.id}
-                  >
-                    <Link href={link.href}>{t(`links.${link.key}`)}</Link>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2 lg:hidden">
-              <LanguageSwitcher compact />
-              <AccountMenu />
-              <MenuHeader />
-            </div>
-            <div className="  hidden lg:block flex-1/2">
-              <div className=" flex justify-end items-center gap-12">
-                <LanguageSwitcher compact />
-                <AccountMenu />
-
-                {headerIcons.map((icon) => {
-                  return (
-                    <div
-                      className="cursor-pointer text-[16px] font-medium"
-                      key={icon.id}
-                    >
-                      <Group justify="center">
-                        <HoverCard width={200} shadow="md">
-                          <HoverCardTarget>
-                            <Link
-                              href={icon.path}
-                              aria-label={t(`icons.${icon.key}`)}
-                            >
-                              <Image
-                                src={icon.srcImg}
-                                className=" max-w-25!"
-                                alt=""
-                              />
-                            </Link>
-                          </HoverCardTarget>
-                          <HoverCardDropdown {...localeAttrs}>
-                            <Text className="text-center" size="sm">
-                              {t(`icons.${icon.key}`)}
-                            </Text>
-                          </HoverCardDropdown>
-                        </HoverCard>
-                      </Group>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-    </div>
+    </header>
   )
 }
